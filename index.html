@@ -185,20 +185,34 @@
     .btn-danger { background: var(--card); color: var(--danger); border-color: var(--danger); }
     .btn-sm { padding: 6px 11px; font-size: calc(12.5px * var(--font-scale)); border-radius: 8px; }
 
-    /* Pills & Filters */
+   /* Pills & Filters (Wrapped so nothing cuts off) */
     .pill-row {
-      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
     }
-    .pill-row::-webkit-scrollbar { display: none; }
     .pill {
-      white-space: nowrap; padding: 7px 14px; border-radius: 22px; font-size: 13px;
+      white-space: nowrap; padding: 6px 12px; border-radius: 20px; font-size: 12.5px;
       font-weight: 700; border: 2px solid var(--border); background: var(--bg); color: var(--muted);
       cursor: pointer;
     }
     .pill.active {
       background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+
+    /* Compact Search & Expandable Thumbnails */
+    .search-bar {
+      display: flex; gap: 6px; margin-bottom: 10px;
+    }
+    .spot-row {
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .spot-thumb {
+      width: 58px; height: 58px; border-radius: 10px; object-fit: cover;
+      border: 1.5px solid var(--border); flex-shrink: 0; cursor: zoom-in;
+      background: var(--bg);
+    }
+    .online-box {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 10px; margin-bottom: 12px;
     }
 
     /* List Items */
@@ -411,9 +425,11 @@
           <h3>Bacolod Food & Fun</h3>
           <button onclick="openModal('ideaModal')" class="btn-sm">+ Add Idea</button>
         </div>
-        <p style="font-size:13px; color:var(--muted); margin-top:-2px; margin-bottom:10px;">
-          Popular eats & places to visit! Tap <b>+ Plan</b> to put any spot on our schedule.
-        </p>
+        <div class="search-bar">
+          <input type="text" id="exploreSearchInput" placeholder="Search places, food, resorts..." oninput="renderExplore()" onkeydown="if(event.key==='Enter') searchOnlinePlaces()">
+          <button onclick="searchOnlinePlaces()" class="btn-sm" id="onlineSearchBtn" style="white-space:nowrap;">Search</button>
+        </div>
+        <div id="onlineSearchBox" class="online-box" style="display:none;"></div>
         <div id="exploreCategoryPills" class="pill-row"></div>
         <div id="exploreList"></div>
       </div>
@@ -616,7 +632,15 @@
       </div>
     </div>
   </div>
-
+<!-- MODAL: TAP-TO-ZOOM IMAGE PREVIEW -->
+  <div id="imagePreviewModal" class="modal-overlay" onclick="closeModal('imagePreviewModal')">
+    <div class="modal-card" onclick="event.stopPropagation()" style="text-align:center; padding:12px;">
+      <img id="zoomedImage" src="" alt="" style="width:100%; max-height:65vh; object-fit:contain; border-radius:10px; background:var(--bg);">
+      <div id="zoomedCaption" style="font-weight:700; margin:10px 0 8px 0; font-size:14px;"></div>
+      <button onclick="closeModal('imagePreviewModal')" class="btn-gray btn-full btn-sm">Close</button>
+    </div>
+  </div>
+  
   <script>
     /* === [SECTION: CONFIGURATION] === */
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz7aReRZKxf40Q9dNHDlytBwUVbMvsYfQ85yfSBy2g2icH6eW6lnqyL_r8NOg4QkieV/exec";
@@ -1305,7 +1329,7 @@
       postToServer({ action: "delete_member", memberId }, "Removed!");
     }
 
-    /* === [SECTION: EXPLORE BACOLOD & FAMILY IDEAS] === */
+   /* === [SECTION: EXPLORE BACOLOD & FAMILY IDEAS] === */
     function getCategoryBadgeClass(cat) {
       if (cat === "Chicken Inasal") return "badge-orange";
       if (cat === "Cansi & Local") return "badge-amber";
@@ -1314,7 +1338,114 @@
       return "badge-green";
     }
 
+    function openImagePreview(encodedUrl, encodedTitle) {
+      document.getElementById("zoomedImage").src = decodeURIComponent(encodedUrl);
+      document.getElementById("zoomedCaption").innerText = decodeURIComponent(encodedTitle);
+      openModal("imagePreviewModal");
+    }
+
+    function clearOnlineSearch() {
+      const box = document.getElementById("onlineSearchBox");
+      box.style.display = "none";
+      box.innerHTML = "";
+    }
+
+    async function searchOnlinePlaces() {
+      const q = document.getElementById("exploreSearchInput").value.trim();
+      if (!q) return alert("Type a place or food to search.");
+
+      const btn = document.getElementById("onlineSearchBtn");
+      const box = document.getElementById("onlineSearchBox");
+      btn.innerText = "...";
+      btn.disabled = true;
+      box.style.display = "block";
+      box.innerHTML = `<div style="font-size:13px; color:var(--muted);">Searching Bacolod spots & photos...</div>`;
+
+      // 1. Wikipedia API (Travel photos + short intro)
+      const wikiUrl = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q + " Bacolod Negros")}&gsrlimit=4&prop=pageimages|extracts|info&piprop=thumbnail&pithumbsize=600&exintro=1&explaintext=1&exsentences=2&inprop=url&format=json&origin=*`;
+
+      // 2. OpenStreetMap Photon API (Live Bacolod/Negros map places, biased to Bacolod coords)
+      const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=10.6765&lon=122.9509&limit=5&location_bias_scale=0.8`;
+
+      try {
+        const [wikiRes, photonRes] = await Promise.allSettled([
+          fetch(wikiUrl).then(r => r.json()),
+          fetch(photonUrl).then(r => r.json())
+        ]);
+
+        const results = [];
+
+        if (wikiRes.status === "fulfilled" && wikiRes.value?.query?.pages) {
+          const pages = Object.values(wikiRes.value.query.pages).sort((a, b) => (a.index || 99) - (b.index || 99));
+          pages.forEach(p => {
+            results.push({
+              title: p.title,
+              location: p.title + ", Negros Occidental",
+              note: p.extract || "",
+              img: p.thumbnail ? p.thumbnail.source : "",
+              source: "Wiki Guide",
+              mapQuery: p.title + " Negros Occidental"
+            });
+          });
+        }
+
+        if (photonRes.status === "fulfilled" && photonRes.value?.features) {
+          photonRes.value.features.forEach(f => {
+            const props = f.properties || {};
+            const coords = f.geometry?.coordinates || [];
+            const name = props.name || props.street || "Unnamed Place";
+            const area = [props.street, props.district, props.city || props.county, props.state].filter(Boolean).join(", ");
+            results.push({
+              title: name,
+              location: area || "Bacolod Area",
+              note: props.osm_value ? `Type: ${props.osm_value.replace(/_/g, " ")}` : "",
+              img: "",
+              source: "Map Search",
+              mapQuery: coords.length === 2 ? `${coords[1]},${coords[0]}` : name
+            });
+          });
+        }
+
+        if (results.length === 0) {
+          box.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:13px; color:var(--muted);">No online matches for "${escapeHtml(q)}".</span>
+            <button onclick="clearOnlineSearch()" class="btn-gray btn-sm">Close</button>
+          </div>`;
+        } else {
+          box.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="eyebrow">Live Search Results (${results.length})</span>
+              <button onclick="clearOnlineSearch()" class="btn-gray btn-sm">Hide</button>
+            </div>
+            ${results.map(r => `
+              <div class="list-item" style="padding:10px 0;">
+                <div class="spot-row">
+                  ${r.img ? `<img src="${escapeHtml(r.img)}" class="spot-thumb" alt="${escapeHtml(r.title)}" onclick="openImagePreview('${encodeURIComponent(r.img)}','${encodeURIComponent(r.title)}')">` : ""}
+                  <div style="flex:1; min-width:0;">
+                    <span class="badge badge-blue">${escapeHtml(r.source)}</span>
+                    <div class="item-title">${escapeHtml(r.title)}</div>
+                    ${r.location ? `<div class="item-meta">${escapeHtml(r.location)}</div>` : ""}
+                    ${r.note ? `<div class="item-note">${escapeHtml(r.note)}</div>` : ""}
+                  </div>
+                </div>
+                <div class="action-row">
+                  <a href="${mapsSearchUrl(r.mapQuery)}" target="_blank" class="btn-link btn-outline btn-sm">Maps</a>
+                  <button onclick="addSpotToItinerary('${encodeURIComponent(r.title)}','${encodeURIComponent(r.location)}','${encodeURIComponent(r.note)}')" class="btn-soft btn-sm">+ Add to Plan</button>
+                </div>
+              </div>
+            `).join("")}
+          `;
+        }
+      } catch (err) {
+        box.innerHTML = `<div style="font-size:13px; color:var(--danger);">Offline — couldn't search online right now.</div>`;
+      } finally {
+        btn.innerText = "Search";
+        btn.disabled = false;
+      }
+    }
+
     function renderExplore() {
+      const searchVal = (document.getElementById("exploreSearchInput")?.value || "").trim().toLowerCase();
       const allSpots = [
         ...(appData.ideas || []).map(i => ({ ...i, isCustom: true })),
         ...BACOLOD_SPOTS.map(s => ({ ...s, isCustom: false }))
@@ -1325,15 +1456,25 @@
         `<button class="pill ${selectedExploreCat === cat ? "active" : ""}" onclick="setExploreCat('${cat}')">${cat === "ALL" ? "All Spots" : cat}</button>`
       ).join("");
 
-      const filtered = selectedExploreCat === "ALL" ? allSpots : allSpots.filter(s => s.category === selectedExploreCat);
-      document.getElementById("exploreList").innerHTML = filtered.map(s => `
+      const filtered = allSpots.filter(s => {
+        const catOk = selectedExploreCat === "ALL" || s.category === selectedExploreCat;
+        const textOk = !searchVal || `${s.title} ${s.location} ${s.note}`.toLowerCase().includes(searchVal);
+        return catOk && textOk;
+      });
+
+      document.getElementById("exploreList").innerHTML = filtered.length === 0
+        ? `<div style="text-align:center; padding:14px; color:var(--muted); font-size:13px;">No saved matches—tap <b>Search</b> above to look online!</div>`
+        : filtered.map(s => `
         <div class="list-item">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <div>
-              <span class="badge ${getCategoryBadgeClass(s.category)}">${escapeHtml(s.category)}${s.isCustom ? " · Family Idea" : ""}</span>
-              <div class="item-title">${escapeHtml(s.title)}</div>
-              ${s.location ? `<div class="item-meta">${escapeHtml(s.location)}</div>` : ""}
-              ${s.note ? `<div class="item-note">${escapeHtml(s.note)}</div>` : ""}
+            <div class="spot-row" style="flex:1;">
+              ${s.img ? `<img src="${escapeHtml(s.img)}" class="spot-thumb" alt="${escapeHtml(s.title)}" onclick="openImagePreview('${encodeURIComponent(s.img)}','${encodeURIComponent(s.title)}')">` : ""}
+              <div>
+                <span class="badge ${getCategoryBadgeClass(s.category)}">${escapeHtml(s.category)}${s.isCustom ? " · Family Idea" : ""}</span>
+                <div class="item-title">${escapeHtml(s.title)}</div>
+                ${s.location ? `<div class="item-meta">${escapeHtml(s.location)}</div>` : ""}
+                ${s.note ? `<div class="item-note">${escapeHtml(s.note)}</div>` : ""}
+              </div>
             </div>
             ${s.isCustom ? `<button onclick="deleteIdea('${escapeHtml(s.ideaId)}')" class="btn-danger btn-sm">✕</button>` : ""}
           </div>
