@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Bacolod Family Trip</title>
+  <style>
+    /* === [SECTION: THEME VARIABLES & EYE-FRIENDLY STYLING] === */
+    :root {
+      --primary: #2d6a4f;
+      --primary-soft: #e9f5ee;
+      --bg: #f6f8f5;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --font-scale: 1;
+    }
+
+    body.dark-mode {
+      --bg: #111827;
+      --card: #1f2937;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary-soft: #1e3a34;
+    }
+
+    body.large-text { --font-scale: 1.15; }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 12px 12px 90px 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.45;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container { max-width: 540px; margin: 0 auto; }
+
+    /* Header */
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; padding: 4px 2px;
+    }
+    .app-title { font-size: calc(19px * var(--font-scale)); font-weight: 800; color: var(--primary); }
+    .top-actions { display: flex; gap: 6px; }
+
+    /* Cards */
+    .card {
+      background: var(--card); border-radius: 16px; padding: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; gap: 8px;
+    }
+    h3 { margin: 0; font-size: calc(16px * var(--font-scale)); color: var(--primary); }
+
+    /* Countdown Banner */
+    .countdown-card {
+      background: linear-gradient(135deg, var(--primary), #1b4332);
+      color: #ffffff; border: none; text-align: center; padding: 18px 14px;
+    }
+    .countdown-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px;
+    }
+    .cd-box {
+      background: rgba(255,255,255,0.16); border-radius: 12px; padding: 10px 4px;
+      backdrop-filter: blur(4px);
+    }
+    .cd-num { font-size: calc(22px * var(--font-scale)); font-weight: 800; line-height: 1.1; }
+    .cd-lbl { font-size: 11px; opacity: 0.88; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* Forms & Buttons */
+    .form-group { margin-bottom: 10px; }
+    label { font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 4px; }
+    input, textarea, select {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: calc(14px * var(--font-scale)); font-family: inherit;
+    }
+    button, .btn-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 11px 14px; border-radius: 10px; border: none;
+      font-size: calc(14px * var(--font-scale)); font-weight: 700;
+      cursor: pointer; text-decoration: none;
+      background: var(--primary); color: #ffffff;
+    }
+    .btn-full { width: 100%; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-gray { background: #64748b; color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 11px; font-size: calc(12px * var(--font-scale)); border-radius: 8px; }
+
+    /* Pills & Filters */
+    .pill-row {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .pill {
+      white-space: nowrap; padding: 7px 13px; border-radius: 20px; font-size: 13px;
+      font-weight: 700; border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* List Items */
+    .list-item {
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .list-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 12px;
+      font-size: 11px; font-weight: 700; background: var(--primary-soft); color: var(--primary);
+    }
+    .action-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--card); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px env(safe-area-inset-bottom, 6px) 4px;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.06); z-index: 50;
+    }
+    .nav-btn {
+      background: transparent; color: var(--muted); border: none; padding: 6px 2px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 11px; font-weight: 700; border-radius: 10px;
+    }
+    .nav-btn span.ico { font-size: 19px; line-height: 1.1; }
+    .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+
+    /* Modals */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      align-items: center; justify-content: center; padding: 14px; z-index: 100;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-card {
+      background: var(--card); color: var(--text); padding: 18px; border-radius: 16px;
+      width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto;
+    }
+
+    /* Theme Swatches */
+    .swatch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .swatch-btn {
+      padding: 10px; border-radius: 10px; border: 2px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 13px; justify-content: flex-start;
+    }
+    .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="app-title" id="headerTripTitle">🌴 Bacolod Trip</div>
+      <div class="top-actions">
+        <button onclick="fetchAllData(true)" class="btn-soft btn-sm" id="syncBtn">↻ Sync</button>
+        <button onclick="openModal('themeModal')" class="btn-soft btn-sm">🎨 Theme</button>
+      </div>
+    </div>
+
+    <!-- === [SECTION: TAB 1 - HOME (COUNTDOWN & STAY)] === -->
+    <div id="tab-home" class="tab-view">
+      <!-- Countdown -->
+      <div class="card countdown-card" id="countdownCard">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:12px; font-weight:700; opacity:0.9;">COUNTDOWN TO BACOLOD</span>
+          <button onclick="openTripSettingsModal()" class="btn-sm" style="background:rgba(255,255,255,0.22); color:#fff;">⚙️ Edit</button>
+        </div>
+        <div id="countdownDisplay" class="countdown-grid">
+          <div class="cd-box"><div class="cd-num" id="cdDays">--</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdHours">--</div><div class="cd-lbl">Hrs</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdMins">--</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdSecs">--</div><div class="cd-lbl">Secs</div></div>
+        </div>
+        <div id="countdownSubtext" style="font-size:12px; margin-top:10px; opacity:0.9;"></div>
+      </div>
+
+      <!-- Where We're Staying -->
+      <div class="card">
+        <div class="card-header">
+          <h3>🏨 Where We're Staying</h3>
+          <button onclick="openStayModal()" class="btn-soft btn-sm">✏️ Edit</button>
+        </div>
+        <div style="font-size:calc(17px * var(--font-scale)); font-weight:800;" id="stayNameView">Loading...</div>
+        <div style="font-size:13px; color:var(--muted); margin-top:3px;" id="stayAddressView"></div>
+        <div style="margin-top:10px; padding:10px; border-radius:10px; background:var(--bg); border:1px solid var(--border); font-size:13px; white-space:pre-line;" id="stayNotesView"></div>
+        <div class="action-row" style="margin-top:12px;">
+          <a id="stayMapsBtn" href="#" target="_blank" class="btn-link btn-full">🗺️ Navigate to Our Stay (Google Maps)</a>
+        </div>
+      </div>
+
+      <!-- Quick Family Shortcuts -->
+      <div class="card">
+        <div class="card-header">
+          <h3>⚡ Quick Family Actions</h3>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+          <button onclick="switchTab('gps')" class="btn-soft">📍 Live GPS Locator</button>
+          <button onclick="switchTab('itinerary')" class="btn-soft">📅 View Itinerary</button>
+          <button onclick="switchTab('explore')" class="btn-soft">🍗 Food & Spots</button>
+          <button onclick="openItineraryModal()" class="btn-outline">+ Add Activity</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- === [SECTION: TAB 2 - ITINERARY] === -->
+    <div id="tab-itinerary" class="tab-view" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <h3>📅 Trip Itinerary</h3>
+          <button onclick="openItineraryModal()" class="btn-sm">+ Add Plan</button>
+        </div>
+        <div id="dayFilterPills" class="pill-row"></div>
+        <div id="itineraryList"></div>
+      </div>
+    </div>
+
+    <!-- === [SECTION: TAB 3 - FAMILY MEMBERS & GPS LOCATOR] === -->
+    <div id="tab-gps" class="tab-view" style="display:none;">
+      <!-- My Phone Identity & Quick GPS Share -->
+      <div class="card" style="border-left: 4px solid var(--primary);">
+        <div class="card-header">
+          <h3>📍 Live Family GPS Locator</h3>
+        </div>
+        <div class="form-group">
+          <label>Who is using this phone?</label>
+          <select id="myIdentitySelect" onchange="saveMyIdentity()">
+            <option value="">-- Select your name --</option>
+          </select>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr auto; gap:8px;">
+          <button onclick="shareMyGps()" id="shareGpsBtn">📡 Update My Live GPS</button>
+          <button onclick="smsMyGps()" class="btn-soft" title="Send coordinates via SMS">💬 SMS</button>
+        </div>
+        <div id="gpsStatusMsg" style="font-size:12px; color:var(--muted); margin-top:8px;">
+          Tip: Tap "Update My Live GPS" so family members can navigate straight to you in Google Maps.
+        </div>
+      </div>
+
+      <!-- Members List -->
+      <div class="card">
+        <div class="card-header">
+          <h3>👨‍👩‍👧‍👦 Members Joining (<span id="memberCountBadge">0</span>)</h3>
+          <button onclick="openMemberModal()" class="btn-sm">+ Add Member</button>
+        </div>
+        <div id="membersList"></div>
+      </div>
+    </div>
+
+    <!-- === [SECTION: TAB 4 - EXPLORE BACOLOD (SOCMED & FOOD GUIDE)] === -->
+    <div id="tab-explore" class="tab-view" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <h3>🍗 Bacolod Eats & Spots</h3>
+          <button onclick="openModal('ideaModal')" class="btn-sm">+ Add Find</button>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:-4px;">
+          Popular Bacolod spots from local food guides & socmed. Tap <b>+ Itinerary</b> to schedule any spot!
+        </p>
+        <div id="exploreCategoryPills" class="pill-row"></div>
+        <div id="exploreList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+      <span class="ico">🏠</span><span>Home</span>
+    </button>
+    <button class="nav-btn" id="nav-itinerary" onclick="switchTab('itinerary')">
+      <span class="ico">📅</span><span>Itinerary</span>
+    </button>
+    <button class="nav-btn" id="nav-gps" onclick="switchTab('gps')">
+      <span class="ico">📍</span><span>Family/GPS</span>
+    </button>
+    <button class="nav-btn" id="nav-explore" onclick="switchTab('explore')">
+      <span class="ico">🍽️</span><span>Explore</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: TRIP SETTINGS (TITLE & COUNTDOWN) -->
+  <div id="tripSettingsModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3>⚙️ Trip Countdown Settings</h3>
+        <button onclick="closeModal('tripSettingsModal')" class="btn-gray btn-sm">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Trip Title</label>
+        <input type="text" id="inputTripTitle" placeholder="e.g., Bacolod Family Trip">
+      </div>
+      <div class="form-group">
+        <label>Departure Date & Time</label>
+        <input type="datetime-local" id="inputDepartureDate">
+      </div>
+      <button onclick="saveTripSettings()" class="btn-full">Save Settings</button>
+    </div>
+  </div>
+
+  <!-- MODAL: STAY / ACCOMMODATION NOTE -->
+  <div id="stayModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3>🏨 Where We're Staying</h3>
+        <button onclick="closeModal('stayModal')" class="btn-gray btn-sm">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Hotel / Airbnb / House Name</label>
+        <input type="text" id="inputStayName" placeholder="e.g., L'Fisher Hotel or Lacson Airbnb">
+      </div>
+      <div class="form-group">
+        <label>Address / Landmark</label>
+        <input type="text" id="inputStayAddress" placeholder="e.g., 14th Lacson St., Bacolod City">
+      </div>
+      <div class="form-group">
+        <label>Google Maps Search Name or Coordinates</label>
+        <input type="text" id="inputStayMapQuery" placeholder="e.g., L'Fisher Hotel Bacolod">
+      </div>
+      <div class="form-group">
+        <label>Notes (Check-in, Wi-Fi Password, Room #, Gate Code)</label>
+        <textarea id="inputStayNotes" rows="4" placeholder="Write helpful notes for the family..."></textarea>
+      </div>
+      <button onclick="saveStayInfo()" class="btn-full">Save Stay Note</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT ITINERARY -->
+  <div id="itineraryModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 id="itinModalTitle">📅 Add Activity</h3>
+        <button onclick="closeModal('itineraryModal')" class="btn-gray btn-sm">✕</button>
+      </div>
+      <input type="hidden" id="itinEditId">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Day #</label>
+          <input type="number" id="itinDay" min="1" value="1">
+        </div>
+        <div class="form-group">
+          <label>Time (Optional)</label>
+          <input type="text" id="itinTime" placeholder="e.g., 10:00 AM">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Activity / Place</label>
+        <input type="text" id="itinTitle" placeholder="e.g., Sunset at The Ruins">
+      </div>
+      <div class="form-group">
+        <label>Google Maps Location / Address</label>
+        <input type="text" id="itinLocation" placeholder="e.g., The Ruins, Talisay City">
+      </div>
+      <div class="form-group">
+        <label>Notes / Reminders</label>
+        <textarea id="itinNotes" rows="3" placeholder="Entrance fee, what to bring, etc."></textarea>
+      </div>
+      <button onclick="saveItineraryItem()" class="btn-full">Save to Itinerary</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT MEMBER -->
+  <div id="memberModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 id="memberModalTitle">👤 Add Family Member</h3>
+        <button onclick="closeModal('memberModal')" class="btn-gray btn-sm">✕</button>
+      </div>
+      <input type="hidden" id="memberEditId">
+      <div class="form-group">
+        <label>Name / Nickname</label>
+        <input type="text" id="memName" placeholder="e.g., Tito Jun">
+      </div>
+      <div class="form-group">
+        <label>Phone Number (for Call, SMS & GPS)</label>
+        <input type="tel" id="memPhone" placeholder="e.g., 09171234567">
+      </div>
+      <div class="form-group">
+        <label>Role / Car / Room Note</label>
+        <input type="text" id="memRole" placeholder="e.g., Van 1 Driver / Room 204">
+      </div>
+      <button onclick="saveMember()" class="btn-full">Save Member</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD FAMILY SOCMED IDEA -->
+  <div id="ideaModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3>💡 Add SocMed / Food Find</h3>
+        <button onclick="closeModal('ideaModal')" class="btn-gray btn-sm">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Place / Restaurant / Activity Name</label>
+        <input type="text" id="ideaTitle" placeholder="e.g., Coffee Culture Roastery">
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="ideaCategory">
+          <option value="Chicken Inasal">🍗 Chicken Inasal</option>
+          <option value="Cansi & Local">🍲 Cansi & Local</option>
+          <option value="Cafés & Sweets">🍰 Cafés & Sweets</option>
+          <option value="Heritage & Spots">🏛️ Heritage & Spots</option>
+          <option value="Day Trips">🌿 Day Trips</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Location / Area</label>
+        <input type="text" id="ideaLocation" placeholder="e.g., Alijis / Lacson St., Bacolod">
+      </div>
+      <div class="form-group">
+        <label>Why visit / What to order?</label>
+        <textarea id="ideaNote" rows="2" placeholder="Saw on TikTok! Try their..."></textarea>
+      </div>
+      <button onclick="saveFamilyIdea()" class="btn-full">Add to Explore List</button>
+    </div>
+  </div>
+
+  <!-- MODAL: THEME & EYE-FRIENDLY CUSTOMIZER -->
+  <div id="themeModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3>🎨 Customize Colors & Readability</h3>
+        <button onclick="closeModal('themeModal')" class="btn-gray btn-sm">✕</button>
+      </div>
+      <label>Eye-Friendly Presets</label>
+      <div class="swatch-grid">
+        <button onclick="applyThemePreset('#2d6a4f', '#f6f8f5', false)" class="swatch-btn">
+          <span class="dot" style="background:#2d6a4f;"></span> Warm Sage
+        </button>
+        <button onclick="applyThemePreset('#b45309', '#fdfbf7', false)" class="swatch-btn">
+          <span class="dot" style="background:#b45309;"></span> Sugar Cream
+        </button>
+        <button onclick="applyThemePreset('#1d4ed8', '#f4f8fb', false)" class="swatch-btn">
+          <span class="dot" style="background:#1d4ed8;"></span> Ocean Breeze
+        </button>
+        <button onclick="applyThemePreset('#6d28d9', '#f7f5fb', false)" class="swatch-btn">
+          <span class="dot" style="background:#6d28d9;"></span> Soft Lavender
+        </button>
+        <button onclick="applyThemePreset('#34d399', '#111827', true)" class="swatch-btn" style="grid-column: span 2;">
+          <span class="dot" style="background:#111827;"></span> 🌙 Night Eye-Saver (Dark Mode)
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label>Or Pick Any Custom Accent Color</label>
+        <input type="color" id="customColorPicker" value="#2d6a4f" onchange="setCustomAccent(this.value)" style="height:44px; padding:4px;">
+      </div>
+
+      <div class="form-group">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; color:var(--text);">
+          <input type="checkbox" id="largeTextToggle" onchange="toggleLargeText()" style="width:auto; transform:scale(1.2);">
+          👓 Extra-Large Readable Text
+        </label>
+      </div>
+
+      <button onclick="closeModal('themeModal')" class="btn-full">Done</button>
+    </div>
+  </div>
+
+  <script>
+    /* === [SECTION: CONFIGURATION] === */
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz7aReRZKxf40Q9dNHDlytBwUVbMvsYfQ85yfSBy2g2icH6eW6lnqyL_r8NOg4QkieV/exec";
+
+    /* === [SECTION: CURATED BACOLOD SOCMED & FOOD GUIDE DATA] === */
+    // Easy to edit, add, or remove suggested places below!
+    const BACOLOD_SPOTS = [
+      {
+        title: "Manokan Country (Aida's / Nena's Rose)",
+        category: "Chicken Inasal",
+        location: "Manokan Country, Bacolod City",
+        note: "Classic Bacolod Chicken Inasal! Pair with garlic rice, chicken oil & sinamak vinegar."
+      },
+      {
+        title: "Chicken House",
+        category: "Chicken Inasal",
+        location: "Lacson St., Bacolod City",
+        note: "Local favorite for juicy pecho/paa inasal and crispy isol (chicken tail)."
+      },
+      {
+        title: "Lion's Park Grill Haus",
+        category: "Chicken Inasal",
+        location: "Bacolod City",
+        note: "Well-loved inasal spot recommended by locals for tender, smoky grilled chicken."
+      },
+      {
+        title: "Sharyn's Cansi House",
+        category: "Cansi & Local",
+        location: "Narvaez St., Capitol Shopping, Bacolod",
+        note: "Iconic sour beef marrow soup (Cansi) cooked with batwan fruit—comfort food must-try!"
+      },
+      {
+        title: "Eron's Cansi House",
+        category: "Cansi & Local",
+        location: "Narvaez St., Bacolod City",
+        note: "Right next to Sharyn's—rich, piping hot cansi with tender beef shank."
+      },
+      {
+        title: "Aboy's Restaurant",
+        category: "Cansi & Local",
+        location: "Lirazan St., Goldenfield, Bacolod",
+        note: "Great for big family seafood & Filipino feasts—try grilled blue marlin & scallops."
+      },
+      {
+        title: "Gina's Seafoods / Diotay's Eatery",
+        category: "Cansi & Local",
+        location: "Bacolod Downtown Area",
+        note: "Pala-pala style fresh seafood cooked to order—crabs, baked scallops & kinilaw."
+      },
+      {
+        title: "21 Restaurant",
+        category: "Cansi & Local",
+        location: "21st Lacson St., Bacolod City",
+        note: "Famous for their creamy Batchoy and elevated Negrense dishes—great for family dinner."
+      },
+      {
+        title: "Calea Pastries & Coffee",
+        category: "Cafés & Sweets",
+        location: "15th Lacson St., Bacolod City",
+        note: "Viral dessert icon! Must-orders: Chocolate Mud Pie, Pecan Pie & Imported Chocolate Cake."
+      },
+      {
+        title: "Café Bob's",
+        category: "Cafés & Sweets",
+        location: "21st Lacson St., Bacolod City",
+        note: "Bacolod institution for gelato, coffee, pastries & their famous Sate Babe."
+      },
+      {
+        title: "El Ideal Bakery",
+        category: "Cafés & Sweets",
+        location: "Rizal St., Silay City",
+        note: "Century-old bakery near the airport—grab Guapple Pie & fresh Piaya pasalubong!"
+      },
+      {
+        title: "Coffee Culture Roastery",
+        category: "Cafés & Sweets",
+        location: "Bacolod City",
+        note: "Top specialty coffee & brunch spot in Bacolod for coffee lovers in the group."
+      },
+      {
+        title: "The Ruins",
+        category: "Heritage & Spots",
+        location: "The Ruins, Talisay City",
+        note: "The 'Taj Mahal of Negros'. Best to arrive around 4:30 PM for golden hour & evening lights!"
+      },
+      {
+        title: "Capitol Park & Lagoon + Negros Museum",
+        category: "Heritage & Spots",
+        location: "Capitol Park and Lagoon, Bacolod City",
+        note: "Relaxing family stroll, golden carabao statues, and rich Negros history."
+      },
+      {
+        title: "Silay Heritage Walk (Balay Negrense)",
+        category: "Heritage & Spots",
+        location: "Balay Negrense, Silay City",
+        note: "15-20 mins from Bacolod—ancestral sugar-baron mansions & photo spots."
+      },
+      {
+        title: "Campuestohan Highland Resort",
+        category: "Day Trips",
+        location: "Campuestohan Highland Resort, Talisay",
+        note: "Cool mountain breeze, giant statues, wave pool & fun rides for kids and families."
+      },
+      {
+        title: "Mambukal Mountain Resort",
+        category: "Day Trips",
+        location: "Mambukal Resort, Murcia",
+        note: "Hot sulfur springs, waterfalls trail, boating lagoon & fruit bats—45 mins from city."
+      },
+      {
+        title: "Don Salvador Benedicto (DSB)",
+        category: "Day Trips",
+        location: "Don Salvador Benedicto, Negros Occidental",
+        note: "'Little Baguio of Negros'—scenic pine-tree highway, overlooking cafés & cool weather."
+      },
+      {
+        title: "Lakawon Island Resort",
+        category: "Day Trips",
+        location: "Lakawon Island, Cadiz City",
+        note: "White sand island day trip (~1.5 hrs north) featuring the famous Tawhai Floating Bar."
+      }
+    ];
+
+    /* === [SECTION: APP STATE] === */
+    let appData = {
+      tripInfo: {
+        TRIP_TITLE: "Bacolod Family Trip",
+        DEPARTURE_DATE: "2026-12-28T08:00",
+        STAY_NAME: "Loading...",
+        STAY_ADDRESS: "",
+        STAY_NOTES: "",
+        STAY_MAP_QUERY: "Bacolod City"
+      },
+      itinerary: [],
+      members: [],
+      ideas: []
+    };
+
+    let selectedDayFilter = "ALL";
+    let selectedExploreCat = "ALL";
+    let countdownTimer = null;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function mapsSearchUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query || "Bacolod City")}`;
+    }
+
+    function mapsNavCoordsUrl(lat, lng) {
+      return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+    }
+
+    function formatRelativeTime(iso) {
+      if (!iso) return "No GPS yet";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "Updated recently";
+      const diffMins = Math.floor((Date.now() - d.getTime()) / 60000);
+      if (diffMins < 1) return "Just now";
+      if (diffMins < 60) return `${diffMins} min${diffMins > 1 ? "s" : ""} ago`;
+      const diffHrs = Math.floor(diffMins / 60);
+      if (diffHrs < 24) return `${diffHrs} hr${diffHrs > 1 ? "s" : ""} ago`;
+      return d.toLocaleDateString();
+    }
+
+    /* === [SECTION: INITIALIZATION & SYNC] === */
+    async function initApp() {
+      loadSavedTheme();
+
+      // Instant load from cache while fetching latest from Google Sheets
+      const cached = localStorage.getItem("bacolod_trip_cache");
+      if (cached) {
+        try {
+          appData = JSON.parse(cached);
+          renderEverything();
+        } catch (e) {}
+      }
+      await fetchAllData(false);
+    }
+
+    async function fetchAllData(showFeedback) {
+      const btn = document.getElementById("syncBtn");
+      if (showFeedback && btn) btn.innerText = "⏳";
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=get_all`);
+        const data = await res.json();
+        if (data.status === "success") {
+          appData = {
+            tripInfo: data.tripInfo || appData.tripInfo,
+            itinerary: data.itinerary || [],
+            members: data.members || [],
+            ideas: data.ideas || []
+          };
+          localStorage.setItem("bacolod_trip_cache", JSON.stringify(appData));
+          renderEverything();
+        }
+      } catch (err) {
+        console.log("Using offline cached data:", err);
+      } finally {
+        if (btn) btn.innerText = "↻ Sync";
+      }
+    }
+
+    async function postToServer(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    function renderEverything() {
+      renderTripInfo();
+      renderCountdown();
+      renderItinerary();
+      renderMembers();
+      renderExplore();
+    }
+
+    /* === [SECTION: TAB NAVIGATION & MODALS] === */
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-view").forEach(el => el.style.display = "none");
+      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById(`tab-${tabName}`).style.display = "block";
+      document.getElementById(`nav-${tabName}`).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("active"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+
+    /* === [SECTION: COUNTDOWN & STAY INFO] === */
+    function renderTripInfo() {
+      const info = appData.tripInfo || {};
+      const title = info.TRIP_TITLE || "Bacolod Family Trip";
+      document.getElementById("headerTripTitle").innerText = "🌴 " + title;
+      document.title = title;
+
+      document.getElementById("stayNameView").innerText = info.STAY_NAME || "Tap Edit to add Hotel / Airbnb";
+      document.getElementById("stayAddressView").innerText = info.STAY_ADDRESS || "";
+      document.getElementById("stayNotesView").innerText = info.STAY_NOTES || "No notes added yet.";
+      const mapTarget = info.STAY_MAP_QUERY || info.STAY_ADDRESS || info.STAY_NAME || "Bacolod City";
+      document.getElementById("stayMapsBtn").href = mapsSearchUrl(mapTarget);
+    }
+
+    function renderCountdown() {
+      if (countdownTimer) clearInterval(countdownTimer);
+      const targetStr = (appData.tripInfo && appData.tripInfo.DEPARTURE_DATE) || "2026-12-28T08:00";
+      const targetTime = new Date(targetStr).getTime();
+
+      function tick() {
+        const now = Date.now();
+        const diff = targetTime - now;
+
+        if (isNaN(targetTime)) {
+          document.getElementById("countdownSubtext").innerText = "Tap Edit to set your departure date!";
+          return;
+        }
+        if (diff <= 0) {
+          document.getElementById("cdDays").innerText = "0";
+          document.getElementById("cdHours").innerText = "0";
+          document.getElementById("cdMins").innerText = "0";
+          document.getElementById("cdSecs").innerText = "0";
+          document.getElementById("countdownSubtext").innerText = "🎉 It's Bacolod Trip Time! Enjoy & stay safe!";
+          return;
+        }
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("cdDays").innerText = d;
+        document.getElementById("cdHours").innerText = String(h).padStart(2, "0");
+        document.getElementById("cdMins").innerText = String(m).padStart(2, "0");
+        document.getElementById("cdSecs").innerText = String(s).padStart(2, "0");
+        document.getElementById("countdownSubtext").innerText = "Departure: " + new Date(targetTime).toLocaleString();
+      }
+
+      tick();
+      countdownTimer = setInterval(tick, 1000);
+    }
+
+    function openTripSettingsModal() {
+      const info = appData.tripInfo || {};
+      document.getElementById("inputTripTitle").value = info.TRIP_TITLE || "";
+      document.getElementById("inputDepartureDate").value = info.DEPARTURE_DATE || "2026-12-28T08:00";
+      openModal("tripSettingsModal");
+    }
+
+    async function saveTripSettings() {
+      const TRIP_TITLE = document.getElementById("inputTripTitle").value.trim() || "Bacolod Family Trip";
+      const DEPARTURE_DATE = document.getElementById("inputDepartureDate").value;
+      closeModal("tripSettingsModal");
+
+      await postToServer({
+        action: "save_trip_info",
+        updates: { TRIP_TITLE, DEPARTURE_DATE }
+      });
+      await fetchAllData(false);
+    }
+
+    function openStayModal() {
+      const info = appData.tripInfo || {};
+      document.getElementById("inputStayName").value = info.STAY_NAME || "";
+      document.getElementById("inputStayAddress").value = info.STAY_ADDRESS || "";
+      document.getElementById("inputStayMapQuery").value = info.STAY_MAP_QUERY || "";
+      document.getElementById("inputStayNotes").value = info.STAY_NOTES || "";
+      openModal("stayModal");
+    }
+
+    async function saveStayInfo() {
+      const STAY_NAME = document.getElementById("inputStayName").value.trim();
+      const STAY_ADDRESS = document.getElementById("inputStayAddress").value.trim();
+      const STAY_MAP_QUERY = document.getElementById("inputStayMapQuery").value.trim() || STAY_ADDRESS || STAY_NAME;
+      const STAY_NOTES = document.getElementById("inputStayNotes").value.trim();
+      closeModal("stayModal");
+
+      await postToServer({
+        action: "save_trip_info",
+        updates: { STAY_NAME, STAY_ADDRESS, STAY_MAP_QUERY, STAY_NOTES }
+      });
+      await fetchAllData(false);
+    }
+
+    /* === [SECTION: ITINERARY LOGIC] === */
+    function renderItinerary() {
+      const items = [...appData.itinerary].sort((a, b) => a.day - b.day);
+      const days = [...new Set(items.map(i => i.day))].sort((a, b) => a - b);
+
+      const pillsEl = document.getElementById("dayFilterPills");
+      let pillsHtml = `<button class="pill ${selectedDayFilter === "ALL" ? "active" : ""}" onclick="setDayFilter('ALL')">All Days</button>`;
+      days.forEach(d => {
+        pillsHtml += `<button class="pill ${selectedDayFilter === d ? "active" : ""}" onclick="setDayFilter(${d})">Day ${d}</button>`;
+      });
+      pillsEl.innerHTML = pillsHtml;
+
+      const filtered = selectedDayFilter === "ALL" ? items : items.filter(i => i.day === selectedDayFilter);
+      const listEl = document.getElementById("itineraryList");
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center; padding:18px; color:var(--muted);">No activities scheduled yet. Tap <b>+ Add Plan</b> or add from Explore!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="list-item">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <span class="badge">Day ${item.day}${item.time ? " • " + escapeHtml(item.time) : ""}</span>
+              <div style="font-weight:800; font-size:calc(15px * var(--font-scale)); margin-top:4px;">${escapeHtml(item.title)}</div>
+              ${item.location ? `<div style="font-size:12px; color:var(--muted);">📍 ${escapeHtml(item.location)}</div>` : ""}
+              ${item.notes ? `<div style="font-size:13px; margin-top:4px;">${escapeHtml(item.notes)}</div>` : ""}
+            </div>
+          </div>
+          <div class="action-row">
+            ${item.location ? `<a href="${mapsSearchUrl(item.location)}" target="_blank" class="btn-link btn-soft btn-sm">🗺️ Maps</a>` : ""}
+            <button onclick="openItineraryModal('${escapeHtml(item.itemId)}')" class="btn-soft btn-sm">✏️ Edit</button>
+            <button onclick="deleteItineraryItem('${escapeHtml(item.itemId)}')" class="btn-danger btn-sm">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setDayFilter(dayVal) {
+      selectedDayFilter = dayVal;
+      renderItinerary();
+    }
+
+    function openItineraryModal(editId, prefillTitle, prefillLoc, prefillNote) {
+      document.getElementById("itinEditId").value = editId || "";
+      if (editId) {
+        const item = appData.itinerary.find(i => i.itemId === editId);
+        if (item) {
+          document.getElementById("itinModalTitle").innerText = "✏️ Edit Activity";
+          document.getElementById("itinDay").value = item.day;
+          document.getElementById("itinTime").value = item.time;
+          document.getElementById("itinTitle").value = item.title;
+          document.getElementById("itinLocation").value = item.location;
+          document.getElementById("itinNotes").value = item.notes;
+        }
+      } else {
+        document.getElementById("itinModalTitle").innerText = "📅 Add Activity";
+        document.getElementById("itinDay").value = selectedDayFilter === "ALL" ? 1 : selectedDayFilter;
+        document.getElementById("itinTime").value = "";
+        document.getElementById("itinTitle").value = prefillTitle || "";
+        document.getElementById("itinLocation").value = prefillLoc || "";
+        document.getElementById("itinNotes").value = prefillNote || "";
+      }
+      openModal("itineraryModal");
+    }
+
+    async function saveItineraryItem() {
+      const itemId = document.getElementById("itinEditId").value;
+      const day = document.getElementById("itinDay").value;
+      const time = document.getElementById("itinTime").value.trim();
+      const title = document.getElementById("itinTitle").value.trim();
+      const location = document.getElementById("itinLocation").value.trim();
+      const notes = document.getElementById("itinNotes").value.trim();
+
+      if (!title) return alert("Please enter an activity or place name.");
+      closeModal("itineraryModal");
+
+      await postToServer({ action: "save_itinerary", itemId, day, time, title, location, notes });
+      await fetchAllData(false);
+    }
+
+    async function deleteItineraryItem(itemId) {
+      if (!confirm("Remove this activity from itinerary?")) return;
+      await postToServer({ action: "delete_itinerary", itemId });
+      await fetchAllData(false);
+    }
+
+    /* === [SECTION: FAMILY MEMBERS & GPS LOCATOR] === */
+    function renderMembers() {
+      const members = appData.members || [];
+      document.getElementById("memberCountBadge").innerText = members.length;
+
+      // Populate identity dropdown
+      const savedId = localStorage.getItem("bacolod_my_member_id") || "";
+      const select = document.getElementById("myIdentitySelect");
+      select.innerHTML = `<option value="">-- Select your name --</option>` +
+        members.map(m => `<option value="${escapeHtml(m.memberId)}" ${m.memberId === savedId ? "selected" : ""}>${escapeHtml(m.name)}</option>`).join("");
+
+      const listEl = document.getElementById("membersList");
+      if (members.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center; padding:18px; color:var(--muted);">No members added yet. Tap <b>+ Add Member</b>!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = members.map(m => {
+        const hasGps = m.lat !== null && m.lng !== null;
+        const cleanPhone = m.phone.replace(/[^0-9+]/g, "");
+        return `
+        <div class="list-item">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <div style="font-weight:800; font-size:calc(16px * var(--font-scale));">👤 ${escapeHtml(m.name)}</div>
+              ${m.role ? `<div style="font-size:12px; color:var(--muted);">${escapeHtml(m.role)}</div>` : ""}
+              ${m.phone ? `<div style="font-size:13px; margin-top:2px;">📱 ${escapeHtml(m.phone)}</div>` : ""}
+              <div style="font-size:11px; margin-top:3px; color:${hasGps ? "var(--primary)" : "var(--muted)"}; font-weight:700;">
+                ${hasGps ? "🟢 GPS: " + escapeHtml(formatRelativeTime(m.gpsUpdatedAt)) : "⚪ GPS not shared yet"}
+              </div>
+            </div>
+            <div style="display:flex; gap:4px;">
+              <button onclick="openMemberModal('${escapeHtml(m.memberId)}')" class="btn-soft btn-sm">✏️</button>
+              <button onclick="deleteMember('${escapeHtml(m.memberId)}')" class="btn-danger btn-sm">✕</button>
+            </div>
+          </div>
+
+          <div class="action-row">
+            ${hasGps ? `<a href="${mapsNavCoordsUrl(m.lat, m.lng)}" target="_blank" class="btn-link btn-sm">🧭 Navigate to ${escapeHtml(m.name.split(" ")[0])}</a>` : ""}
+            ${cleanPhone ? `<a href="tel:${cleanPhone}" class="btn-link btn-soft btn-sm">📞 Call</a>` : ""}
+            ${cleanPhone ? `<a href="sms:${cleanPhone}" class="btn-link btn-soft btn-sm">💬 Text</a>` : ""}
+          </div>
+        </div>
+      `;
+      }).join("");
+    }
+
+    function saveMyIdentity() {
+      const val = document.getElementById("myIdentitySelect").value;
+      localStorage.setItem("bacolod_my_member_id", val);
+    }
+
+    function shareMyGps() {
+      const myId = document.getElementById("myIdentitySelect").value;
+      if (!myId) {
+        alert("Please select your name in the dropdown above first (or add yourself under Members Joining).");
+        return;
+      }
+      if (!navigator.geolocation) {
+        alert("GPS is not supported by this browser.");
+        return;
+      }
+
+      const btn = document.getElementById("shareGpsBtn");
+      const msg = document.getElementById("gpsStatusMsg");
+      btn.innerText = "📡 Getting GPS...";
+      btn.disabled = true;
+
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          localStorage.setItem("bacolod_last_my_coords", `${lat},${lng}`);
+          await postToServer({ action: "update_gps", memberId: myId, lat, lng });
+          await fetchAllData(false);
+          msg.innerText = `✅ Updated your location at ${new Date().toLocaleTimeString()}!`;
+          btn.innerText = "📡 Update My Live GPS";
+          btn.disabled = false;
+        },
+        (err) => {
+          alert("Could not get GPS location. Please allow Location permission on your phone.");
+          btn.innerText = "📡 Update My Live GPS";
+          btn.disabled = false;
+        },
+        { enableHighAccuracy: true, timeout: 12000 }
+      );
+    }
+
+    function smsMyGps() {
+      if (!navigator.geolocation) return alert("GPS not supported.");
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const link = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
+          window.location.href = `sms:?body=${encodeURIComponent("Here is my Bacolod GPS location: " + link)}`;
+        },
+        () => alert("Please allow Location access to share via SMS.")
+      );
+    }
+
+    function openMemberModal(editId) {
+      document.getElementById("memberEditId").value = editId || "";
+      if (editId) {
+        const m = appData.members.find(x => x.memberId === editId);
+        if (m) {
+          document.getElementById("memberModalTitle").innerText = "✏️ Edit Member";
+          document.getElementById("memName").value = m.name;
+          document.getElementById("memPhone").value = m.phone;
+          document.getElementById("memRole").value = m.role;
+        }
+      } else {
+        document.getElementById("memberModalTitle").innerText = "👤 Add Family Member";
+        document.getElementById("memName").value = "";
+        document.getElementById("memPhone").value = "";
+        document.getElementById("memRole").value = "";
+      }
+      openModal("memberModal");
+    }
+
+    async function saveMember() {
+      const memberId = document.getElementById("memberEditId").value;
+      const name = document.getElementById("memName").value.trim();
+      const phone = document.getElementById("memPhone").value.trim();
+      const role = document.getElementById("memRole").value.trim();
+      if (!name) return alert("Please enter a name.");
+
+      closeModal("memberModal");
+      const res = await postToServer({ action: "save_member", memberId, name, phone, role });
+      if (!memberId && res.memberId && !localStorage.getItem("bacolod_my_member_id")) {
+        localStorage.setItem("bacolod_my_member_id", res.memberId);
+      }
+      await fetchAllData(false);
+    }
+
+    async function deleteMember(memberId) {
+      if (!confirm("Remove this family member?")) return;
+      await postToServer({ action: "delete_member", memberId });
+      await fetchAllData(false);
+    }
+
+    /* === [SECTION: EXPLORE BACOLOD & FAMILY IDEAS] === */
+    function renderExplore() {
+      const allSpots = [
+        ...(appData.ideas || []).map(i => ({ ...i, isCustom: true })),
+        ...BACOLOD_SPOTS.map(s => ({ ...s, isCustom: false }))
+      ];
+
+      const categories = ["ALL", "Chicken Inasal", "Cansi & Local", "Cafés & Sweets", "Heritage & Spots", "Day Trips"];
+      document.getElementById("exploreCategoryPills").innerHTML = categories.map(cat =>
+        `<button class="pill ${selectedExploreCat === cat ? "active" : ""}" onclick="setExploreCat('${cat}')">${cat === "ALL" ? "All Spots" : cat}</button>`
+      ).join("");
+
+      const filtered = selectedExploreCat === "ALL" ? allSpots : allSpots.filter(s => s.category === selectedExploreCat);
+      document.getElementById("exploreList").innerHTML = filtered.map(s => `
+        <div class="list-item">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <span class="badge">${escapeHtml(s.category)}${s.isCustom ? " • Family Find" : ""}</span>
+              <div style="font-weight:800; font-size:calc(15px * var(--font-scale)); margin-top:4px;">${escapeHtml(s.title)}</div>
+              ${s.location ? `<div style="font-size:12px; color:var(--muted);">📍 ${escapeHtml(s.location)}</div>` : ""}
+              ${s.note ? `<div style="font-size:13px; margin-top:4px;">${escapeHtml(s.note)}</div>` : ""}
+            </div>
+            ${s.isCustom ? `<button onclick="deleteIdea('${escapeHtml(s.ideaId)}')" class="btn-danger btn-sm">✕</button>` : ""}
+          </div>
+          <div class="action-row">
+            <a href="${mapsSearchUrl(s.location || s.title + ' Bacolod')}" target="_blank" class="btn-link btn-soft btn-sm">🗺️ Maps</a>
+            <button onclick="addSpotToItinerary('${encodeURIComponent(s.title)}','${encodeURIComponent(s.location || s.title)}','${encodeURIComponent(s.note || "")}')" class="btn-sm">+ Add to Itinerary</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setExploreCat(cat) {
+      selectedExploreCat = cat;
+      renderExplore();
+    }
+
+    function addSpotToItinerary(t, l, n) {
+      switchTab("itinerary");
+      openItineraryModal("", decodeURIComponent(t), decodeURIComponent(l), decodeURIComponent(n));
+    }
+
+    async function saveFamilyIdea() {
+      const title = document.getElementById("ideaTitle").value.trim();
+      const category = document.getElementById("ideaCategory").value;
+      const location = document.getElementById("ideaLocation").value.trim();
+      const note = document.getElementById("ideaNote").value.trim();
+      const myId = localStorage.getItem("bacolod_my_member_id");
+      const me = appData.members.find(m => m.memberId === myId);
+
+      if (!title) return alert("Please enter a place or activity name.");
+      closeModal("ideaModal");
+
+      document.getElementById("ideaTitle").value = "";
+      document.getElementById("ideaLocation").value = "";
+      document.getElementById("ideaNote").value = "";
+
+      await postToServer({
+        action: "save_idea",
+        title,
+        category,
+        location,
+        note,
+        addedBy: me ? me.name : ""
+      });
+      await fetchAllData(false);
+    }
+
+    async function deleteIdea(ideaId) {
+      if (!confirm("Delete this family idea?")) return;
+      await postToServer({ action: "delete_idea", ideaId });
+      await fetchAllData(false);
+    }
+
+    /* === [SECTION: COLOR CUSTOMIZER & ACCESSIBILITY] === */
+    function hexToSoftBg(hex) {
+      return hex + "18";
+    }
+
+    function applyThemePreset(primary, bg, isDark) {
+      document.documentElement.style.setProperty("--primary", primary);
+      document.documentElement.style.setProperty("--bg", bg);
+      document.documentElement.style.setProperty("--primary-soft", isDark ? "#1e293b" : hexToSoftBg(primary));
+      document.body.classList.toggle("dark-mode", !!isDark);
+      document.getElementById("customColorPicker").value = primary;
+
+      localStorage.setItem("bacolod_theme", JSON.stringify({ primary, bg, isDark: !!isDark }));
+    }
+
+    function setCustomAccent(hex) {
+      const isDark = document.body.classList.contains("dark-mode");
+      const bg = isDark ? "#111827" : "#f8fafc";
+      applyThemePreset(hex, bg, isDark);
+    }
+
+    function toggleLargeText() {
+      const large = document.getElementById("largeTextToggle").checked;
+      document.body.classList.toggle("large-text", large);
+      localStorage.setItem("bacolod_large_text", large ? "1" : "0");
+    }
+
+    function loadSavedTheme() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("bacolod_theme") || "null");
+        if (saved) applyThemePreset(saved.primary, saved.bg, saved.isDark);
+      } catch (e) {}
+
+      const large = localStorage.getItem("bacolod_large_text") === "1";
+      document.getElementById("largeTextToggle").checked = large;
+      document.body.classList.toggle("large-text", large);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
