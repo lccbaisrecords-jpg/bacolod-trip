@@ -4,57 +4,71 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Bacolod Family Trip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* === [SECTION: THEME VARIABLES & EYE-FRIENDLY STYLING] === */
+    /* === [SECTION: THEME VARIABLES & TYPOGRAPHY] === */
     :root {
-      --primary: #2d6a4f;
-      --primary-soft: #e9f5ee;
-      --bg: #f6f8f5;
+      --primary: #2f5d50;
+      --primary-soft: #eef4f2;
+      --bg: #f5f4f0;
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --danger: #dc2626;
+      --text: #1c1917;
+      --muted: #78716c;
+      --border: #e7e5e0;
+      --danger: #b91c1c;
       --font-scale: 1;
     }
 
     body.dark-mode {
-      --bg: #111827;
-      --card: #1f2937;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #334155;
-      --primary-soft: #1e3a34;
+      --bg: #141619;
+      --card: #1d2025;
+      --text: #eceef0;
+      --muted: #9ca3af;
+      --border: #2c313a;
+      --primary-soft: #232b2d;
     }
 
     body.large-text { --font-scale: 1.15; }
 
     * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
       margin: 0;
-      padding: 12px 12px 90px 12px;
+      padding: 14px 14px 86px 14px;
       background: var(--bg);
       color: var(--text);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.45;
-      transition: background 0.25s ease, color 0.25s ease;
+      font-weight: 400;
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .container { max-width: 540px; margin: 0 auto; }
+    .container { max-width: 520px; margin: 0 auto; }
+
+    /* Typography: Clean 600 semi-bold instead of heavy 800 */
+    strong, b, .semi { font-weight: 600; }
 
     /* Header */
     .top-bar {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; padding: 4px 2px;
+      margin-bottom: 14px; padding: 2px 0;
     }
-    .app-title { font-size: calc(19px * var(--font-scale)); font-weight: 800; color: var(--primary); }
+    .app-title {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
     .top-actions { display: flex; gap: 6px; }
 
     /* Cards */
     .card {
-      background: var(--card); border-radius: 16px; padding: 16px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px;
       border: 1px solid var(--border);
       margin-bottom: 12px;
     }
@@ -62,103 +76,167 @@
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 10px; gap: 8px;
     }
-    h3 { margin: 0; font-size: calc(16px * var(--font-scale)); color: var(--primary); }
-
-    /* Countdown Banner */
-    .countdown-card {
-      background: linear-gradient(135deg, var(--primary), #1b4332);
-      color: #ffffff; border: none; text-align: center; padding: 18px 14px;
+    h3 {
+      margin: 0;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
     }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* Countdown */
     .countdown-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px;
     }
     .cd-box {
-      background: rgba(255,255,255,0.16); border-radius: 12px; padding: 10px 4px;
-      backdrop-filter: blur(4px);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 4px;
+      text-align: center;
     }
-    .cd-num { font-size: calc(22px * var(--font-scale)); font-weight: 800; line-height: 1.1; }
-    .cd-lbl { font-size: 11px; opacity: 0.88; text-transform: uppercase; letter-spacing: 0.5px; }
+    .cd-num {
+      font-size: calc(22px * var(--font-scale));
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+    .cd-lbl {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
 
     /* Forms & Buttons */
-    .form-group { margin-bottom: 10px; }
-    label { font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 4px; }
+    .form-group { margin-bottom: 12px; }
+    label {
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      display: block; margin-bottom: 5px;
+    }
     input, textarea, select {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
+      width: 100%; padding: 10px 12px; border-radius: 8px;
       border: 1px solid var(--border); background: var(--bg); color: var(--text);
       font-size: calc(14px * var(--font-scale)); font-family: inherit;
     }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
     button, .btn-link {
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      padding: 11px 14px; border-radius: 10px; border: none;
-      font-size: calc(14px * var(--font-scale)); font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 8px; border: 1px solid transparent;
+      font-family: inherit; font-size: calc(14px * var(--font-scale)); font-weight: 500;
       cursor: pointer; text-decoration: none;
       background: var(--primary); color: #ffffff;
     }
-    .btn-full { width: 100%; }
-    .btn-soft { background: var(--primary-soft); color: var(--primary); }
-    .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
-    .btn-gray { background: #64748b; color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 7px 11px; font-size: calc(12px * var(--font-scale)); border-radius: 8px; }
+    .btn-full { width: 100%; font-weight: 600; }
+    .btn-soft {
+      background: var(--primary-soft); color: var(--primary);
+      border-color: transparent; font-weight: 500;
+    }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-gray { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+    .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: calc(12.5px * var(--font-scale)); border-radius: 7px; }
 
     /* Pills & Filters */
     .pill-row {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px;
       scrollbar-width: none;
     }
     .pill-row::-webkit-scrollbar { display: none; }
     .pill {
-      white-space: nowrap; padding: 7px 13px; border-radius: 20px; font-size: 13px;
-      font-weight: 700; border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      white-space: nowrap; padding: 6px 12px; border-radius: 20px; font-size: 13px;
+      font-weight: 500; border: 1px solid var(--border); background: var(--bg); color: var(--muted);
       cursor: pointer;
     }
-    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pill.active {
+      background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600;
+    }
 
     /* List Items */
     .list-item {
-      padding: 12px 0; border-bottom: 1px solid var(--border);
+      padding: 13px 0; border-bottom: 1px solid var(--border);
     }
     .list-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .badge {
-      display: inline-block; padding: 3px 9px; border-radius: 12px;
-      font-size: 11px; font-weight: 700; background: var(--primary-soft); color: var(--primary);
+    .item-title {
+      font-weight: 600;
+      font-size: calc(15.5px * var(--font-scale));
+      letter-spacing: -0.01em;
+      margin-top: 4px;
+      color: var(--text);
     }
-    .action-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .item-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .item-note {
+      font-size: calc(13.5px * var(--font-scale));
+      margin-top: 5px;
+      color: var(--text);
+    }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      font-size: 11px; font-weight: 600;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .gps-status {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 500; margin-top: 4px;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
     /* Bottom Navigation */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--card); border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px env(safe-area-inset-bottom, 6px) 4px;
-      box-shadow: 0 -4px 12px rgba(0,0,0,0.06); z-index: 50;
+      padding: 6px 6px env(safe-area-inset-bottom, 6px) 6px;
+      z-index: 50;
     }
     .nav-btn {
       background: transparent; color: var(--muted); border: none; padding: 6px 2px;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 11px; font-weight: 700; border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 500; border-radius: 8px;
     }
-    .nav-btn span.ico { font-size: 19px; line-height: 1.1; }
-    .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+    .nav-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-btn.active { color: var(--primary); font-weight: 600; background: var(--primary-soft); }
 
     /* Modals */
     .modal-overlay {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
       align-items: center; justify-content: center; padding: 14px; z-index: 100;
     }
     .modal-overlay.active { display: flex; }
     .modal-card {
-      background: var(--card); color: var(--text); padding: 18px; border-radius: 16px;
-      width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto;
+      background: var(--card); color: var(--text); padding: 18px; border-radius: 14px;
+      border: 1px solid var(--border);
+      width: 100%; max-width: 430px; max-height: 88vh; overflow-y: auto;
     }
 
     /* Theme Swatches */
-    .swatch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
     .swatch-btn {
-      padding: 10px; border-radius: 10px; border: 2px solid var(--border);
+      padding: 10px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--bg); color: var(--text); font-size: 13px; justify-content: flex-start;
+      font-weight: 500;
     }
-    .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -166,20 +244,20 @@
   <div class="container">
     <!-- TOP BAR -->
     <div class="top-bar">
-      <div class="app-title" id="headerTripTitle">🌴 Bacolod Trip</div>
+      <div class="app-title" id="headerTripTitle">Bacolod Trip</div>
       <div class="top-actions">
-        <button onclick="fetchAllData(true)" class="btn-soft btn-sm" id="syncBtn">↻ Sync</button>
-        <button onclick="openModal('themeModal')" class="btn-soft btn-sm">🎨 Theme</button>
+        <button onclick="fetchAllData(true)" class="btn-outline btn-sm" id="syncBtn">Sync</button>
+        <button onclick="openModal('themeModal')" class="btn-outline btn-sm">Colors</button>
       </div>
     </div>
 
     <!-- === [SECTION: TAB 1 - HOME (COUNTDOWN & STAY)] === -->
     <div id="tab-home" class="tab-view">
       <!-- Countdown -->
-      <div class="card countdown-card" id="countdownCard">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:12px; font-weight:700; opacity:0.9;">COUNTDOWN TO BACOLOD</span>
-          <button onclick="openTripSettingsModal()" class="btn-sm" style="background:rgba(255,255,255,0.22); color:#fff;">⚙️ Edit</button>
+      <div class="card">
+        <div class="card-header" style="margin-bottom:4px;">
+          <span class="eyebrow">Countdown to Departure</span>
+          <button onclick="openTripSettingsModal()" class="btn-gray btn-sm">Edit</button>
         </div>
         <div id="countdownDisplay" class="countdown-grid">
           <div class="cd-box"><div class="cd-num" id="cdDays">--</div><div class="cd-lbl">Days</div></div>
@@ -187,33 +265,35 @@
           <div class="cd-box"><div class="cd-num" id="cdMins">--</div><div class="cd-lbl">Mins</div></div>
           <div class="cd-box"><div class="cd-num" id="cdSecs">--</div><div class="cd-lbl">Secs</div></div>
         </div>
-        <div id="countdownSubtext" style="font-size:12px; margin-top:10px; opacity:0.9;"></div>
+        <div id="countdownSubtext" style="font-size:12px; color:var(--muted); margin-top:10px; text-align:center;"></div>
       </div>
 
       <!-- Where We're Staying -->
       <div class="card">
         <div class="card-header">
-          <h3>🏨 Where We're Staying</h3>
-          <button onclick="openStayModal()" class="btn-soft btn-sm">✏️ Edit</button>
+          <div>
+            <span class="eyebrow">Where We're Staying</span>
+            <h3 style="margin-top:2px;" id="stayNameView">Loading...</h3>
+          </div>
+          <button onclick="openStayModal()" class="btn-gray btn-sm">Edit</button>
         </div>
-        <div style="font-size:calc(17px * var(--font-scale)); font-weight:800;" id="stayNameView">Loading...</div>
-        <div style="font-size:13px; color:var(--muted); margin-top:3px;" id="stayAddressView"></div>
-        <div style="margin-top:10px; padding:10px; border-radius:10px; background:var(--bg); border:1px solid var(--border); font-size:13px; white-space:pre-line;" id="stayNotesView"></div>
+        <div style="font-size:13px; color:var(--muted);" id="stayAddressView"></div>
+        <div style="margin-top:10px; padding:10px 12px; border-radius:8px; background:var(--bg); border:1px solid var(--border); font-size:13.5px; white-space:pre-line;" id="stayNotesView"></div>
         <div class="action-row" style="margin-top:12px;">
-          <a id="stayMapsBtn" href="#" target="_blank" class="btn-link btn-full">🗺️ Navigate to Our Stay (Google Maps)</a>
+          <a id="stayMapsBtn" href="#" target="_blank" class="btn-link btn-soft btn-full" style="font-weight:600;">Open Stay in Google Maps</a>
         </div>
       </div>
 
-      <!-- Quick Family Shortcuts -->
+      <!-- Quick Shortcuts -->
       <div class="card">
         <div class="card-header">
-          <h3>⚡ Quick Family Actions</h3>
+          <h3>Quick Access</h3>
         </div>
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
-          <button onclick="switchTab('gps')" class="btn-soft">📍 Live GPS Locator</button>
-          <button onclick="switchTab('itinerary')" class="btn-soft">📅 View Itinerary</button>
-          <button onclick="switchTab('explore')" class="btn-soft">🍗 Food & Spots</button>
-          <button onclick="openItineraryModal()" class="btn-outline">+ Add Activity</button>
+          <button onclick="switchTab('gps')" class="btn-outline">Family GPS</button>
+          <button onclick="switchTab('itinerary')" class="btn-outline">View Itinerary</button>
+          <button onclick="switchTab('explore')" class="btn-outline">Food & Spots</button>
+          <button onclick="openItineraryModal()" class="btn-soft">+ Add Activity</button>
         </div>
       </div>
     </div>
@@ -222,7 +302,7 @@
     <div id="tab-itinerary" class="tab-view" style="display:none;">
       <div class="card">
         <div class="card-header">
-          <h3>📅 Trip Itinerary</h3>
+          <h3>Trip Itinerary</h3>
           <button onclick="openItineraryModal()" class="btn-sm">+ Add Plan</button>
         </div>
         <div id="dayFilterPills" class="pill-row"></div>
@@ -233,9 +313,12 @@
     <!-- === [SECTION: TAB 3 - FAMILY MEMBERS & GPS LOCATOR] === -->
     <div id="tab-gps" class="tab-view" style="display:none;">
       <!-- My Phone Identity & Quick GPS Share -->
-      <div class="card" style="border-left: 4px solid var(--primary);">
+      <div class="card">
         <div class="card-header">
-          <h3>📍 Live Family GPS Locator</h3>
+          <div>
+            <span class="eyebrow">Live Phone Locator</span>
+            <h3 style="margin-top:2px;">Share Your Position</h3>
+          </div>
         </div>
         <div class="form-group">
           <label>Who is using this phone?</label>
@@ -244,18 +327,18 @@
           </select>
         </div>
         <div style="display:grid; grid-template-columns: 1fr auto; gap:8px;">
-          <button onclick="shareMyGps()" id="shareGpsBtn">📡 Update My Live GPS</button>
-          <button onclick="smsMyGps()" class="btn-soft" title="Send coordinates via SMS">💬 SMS</button>
+          <button onclick="shareMyGps()" id="shareGpsBtn" style="font-weight:600;">Share My Live GPS</button>
+          <button onclick="smsMyGps()" class="btn-outline" title="Send coordinates via SMS">SMS Pin</button>
         </div>
         <div id="gpsStatusMsg" style="font-size:12px; color:var(--muted); margin-top:8px;">
-          Tip: Tap "Update My Live GPS" so family members can navigate straight to you in Google Maps.
+          Select your name above and tap Share My Live GPS so everyone can navigate to you.
         </div>
       </div>
 
       <!-- Members List -->
       <div class="card">
         <div class="card-header">
-          <h3>👨‍👩‍👧‍👦 Members Joining (<span id="memberCountBadge">0</span>)</h3>
+          <h3>Members Joining (<span id="memberCountBadge">0</span>)</h3>
           <button onclick="openMemberModal()" class="btn-sm">+ Add Member</button>
         </div>
         <div id="membersList"></div>
@@ -266,11 +349,11 @@
     <div id="tab-explore" class="tab-view" style="display:none;">
       <div class="card">
         <div class="card-header">
-          <h3>🍗 Bacolod Eats & Spots</h3>
+          <h3>Bacolod Eats & Spots</h3>
           <button onclick="openModal('ideaModal')" class="btn-sm">+ Add Find</button>
         </div>
-        <p style="font-size:12px; color:var(--muted); margin-top:-4px;">
-          Popular Bacolod spots from local food guides & socmed. Tap <b>+ Itinerary</b> to schedule any spot!
+        <p style="font-size:13px; color:var(--muted); margin-top:-2px; margin-bottom:10px;">
+          Popular Bacolod spots from local food guides and socmed. Tap <b>+ Itinerary</b> to schedule any place.
         </p>
         <div id="exploreCategoryPills" class="pill-row"></div>
         <div id="exploreList"></div>
@@ -281,16 +364,20 @@
   <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
-      <span class="ico">🏠</span><span>Home</span>
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
     </button>
     <button class="nav-btn" id="nav-itinerary" onclick="switchTab('itinerary')">
-      <span class="ico">📅</span><span>Itinerary</span>
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>Itinerary</span>
     </button>
     <button class="nav-btn" id="nav-gps" onclick="switchTab('gps')">
-      <span class="ico">📍</span><span>Family/GPS</span>
+      <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+      <span>Family/GPS</span>
     </button>
     <button class="nav-btn" id="nav-explore" onclick="switchTab('explore')">
-      <span class="ico">🍽️</span><span>Explore</span>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>
+      <span>Explore</span>
     </button>
   </nav>
 
@@ -298,8 +385,8 @@
   <div id="tripSettingsModal" class="modal-overlay">
     <div class="modal-card">
       <div class="card-header">
-        <h3>⚙️ Trip Countdown Settings</h3>
-        <button onclick="closeModal('tripSettingsModal')" class="btn-gray btn-sm">✕</button>
+        <h3>Trip Countdown Settings</h3>
+        <button onclick="closeModal('tripSettingsModal')" class="btn-gray btn-sm">Close</button>
       </div>
       <div class="form-group">
         <label>Trip Title</label>
@@ -317,8 +404,8 @@
   <div id="stayModal" class="modal-overlay">
     <div class="modal-card">
       <div class="card-header">
-        <h3>🏨 Where We're Staying</h3>
-        <button onclick="closeModal('stayModal')" class="btn-gray btn-sm">✕</button>
+        <h3>Where We're Staying</h3>
+        <button onclick="closeModal('stayModal')" class="btn-gray btn-sm">Close</button>
       </div>
       <div class="form-group">
         <label>Hotel / Airbnb / House Name</label>
@@ -344,8 +431,8 @@
   <div id="itineraryModal" class="modal-overlay">
     <div class="modal-card">
       <div class="card-header">
-        <h3 id="itinModalTitle">📅 Add Activity</h3>
-        <button onclick="closeModal('itineraryModal')" class="btn-gray btn-sm">✕</button>
+        <h3 id="itinModalTitle">Add Activity</h3>
+        <button onclick="closeModal('itineraryModal')" class="btn-gray btn-sm">Close</button>
       </div>
       <input type="hidden" id="itinEditId">
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
@@ -378,8 +465,8 @@
   <div id="memberModal" class="modal-overlay">
     <div class="modal-card">
       <div class="card-header">
-        <h3 id="memberModalTitle">👤 Add Family Member</h3>
-        <button onclick="closeModal('memberModal')" class="btn-gray btn-sm">✕</button>
+        <h3 id="memberModalTitle">Add Family Member</h3>
+        <button onclick="closeModal('memberModal')" class="btn-gray btn-sm">Close</button>
       </div>
       <input type="hidden" id="memberEditId">
       <div class="form-group">
@@ -402,8 +489,8 @@
   <div id="ideaModal" class="modal-overlay">
     <div class="modal-card">
       <div class="card-header">
-        <h3>💡 Add SocMed / Food Find</h3>
-        <button onclick="closeModal('ideaModal')" class="btn-gray btn-sm">✕</button>
+        <h3>Add SocMed / Food Find</h3>
+        <button onclick="closeModal('ideaModal')" class="btn-gray btn-sm">Close</button>
       </div>
       <div class="form-group">
         <label>Place / Restaurant / Activity Name</label>
@@ -412,11 +499,11 @@
       <div class="form-group">
         <label>Category</label>
         <select id="ideaCategory">
-          <option value="Chicken Inasal">🍗 Chicken Inasal</option>
-          <option value="Cansi & Local">🍲 Cansi & Local</option>
-          <option value="Cafés & Sweets">🍰 Cafés & Sweets</option>
-          <option value="Heritage & Spots">🏛️ Heritage & Spots</option>
-          <option value="Day Trips">🌿 Day Trips</option>
+          <option value="Chicken Inasal">Chicken Inasal</option>
+          <option value="Cansi & Local">Cansi & Local</option>
+          <option value="Cafés & Sweets">Cafés & Sweets</option>
+          <option value="Heritage & Spots">Heritage & Spots</option>
+          <option value="Day Trips">Day Trips</option>
         </select>
       </div>
       <div class="form-group">
@@ -435,41 +522,39 @@
   <div id="themeModal" class="modal-overlay">
     <div class="modal-card">
       <div class="card-header">
-        <h3>🎨 Customize Colors & Readability</h3>
-        <button onclick="closeModal('themeModal')" class="btn-gray btn-sm">✕</button>
+        <h3>Colors & Readability</h3>
+        <button onclick="closeModal('themeModal')" class="btn-gray btn-sm">Done</button>
       </div>
       <label>Eye-Friendly Presets</label>
       <div class="swatch-grid">
-        <button onclick="applyThemePreset('#2d6a4f', '#f6f8f5', false)" class="swatch-btn">
-          <span class="dot" style="background:#2d6a4f;"></span> Warm Sage
+        <button onclick="applyThemePreset('#2f5d50', '#f5f4f0', false)" class="swatch-btn">
+          <span class="dot" style="background:#2f5d50;"></span> Paper & Pine
         </button>
-        <button onclick="applyThemePreset('#b45309', '#fdfbf7', false)" class="swatch-btn">
-          <span class="dot" style="background:#b45309;"></span> Sugar Cream
+        <button onclick="applyThemePreset('#9a5031', '#f8f5f0', false)" class="swatch-btn">
+          <span class="dot" style="background:#9a5031;"></span> Sand & Clay
         </button>
-        <button onclick="applyThemePreset('#1d4ed8', '#f4f8fb', false)" class="swatch-btn">
-          <span class="dot" style="background:#1d4ed8;"></span> Ocean Breeze
+        <button onclick="applyThemePreset('#25578a', '#f3f6f9', false)" class="swatch-btn">
+          <span class="dot" style="background:#25578a;"></span> Slate & Sea
         </button>
-        <button onclick="applyThemePreset('#6d28d9', '#f7f5fb', false)" class="swatch-btn">
-          <span class="dot" style="background:#6d28d9;"></span> Soft Lavender
+        <button onclick="applyThemePreset('#5b4678', '#f6f5f8', false)" class="swatch-btn">
+          <span class="dot" style="background:#5b4678;"></span> Stone & Plum
         </button>
-        <button onclick="applyThemePreset('#34d399', '#111827', true)" class="swatch-btn" style="grid-column: span 2;">
-          <span class="dot" style="background:#111827;"></span> 🌙 Night Eye-Saver (Dark Mode)
+        <button onclick="applyThemePreset('#5eead4', '#141619', true)" class="swatch-btn" style="grid-column: span 2;">
+          <span class="dot" style="background:#141619;"></span> Charcoal Night (Dark Mode)
         </button>
       </div>
 
       <div class="form-group">
-        <label>Or Pick Any Custom Accent Color</label>
-        <input type="color" id="customColorPicker" value="#2d6a4f" onchange="setCustomAccent(this.value)" style="height:44px; padding:4px;">
+        <label>Custom Accent Color</label>
+        <input type="color" id="customColorPicker" value="#2f5d50" onchange="setCustomAccent(this.value)" style="height:44px; padding:4px;">
       </div>
 
-      <div class="form-group">
-        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; color:var(--text);">
-          <input type="checkbox" id="largeTextToggle" onchange="toggleLargeText()" style="width:auto; transform:scale(1.2);">
-          👓 Extra-Large Readable Text
+      <div class="form-group" style="margin-bottom:0;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; color:var(--text); font-weight:500;">
+          <input type="checkbox" id="largeTextToggle" onchange="toggleLargeText()" style="width:auto; transform:scale(1.15);">
+          Extra-Large Readable Text
         </label>
       </div>
-
-      <button onclick="closeModal('themeModal')" class="btn-full">Done</button>
     </div>
   </div>
 
@@ -478,19 +563,18 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz7aReRZKxf40Q9dNHDlytBwUVbMvsYfQ85yfSBy2g2icH6eW6lnqyL_r8NOg4QkieV/exec";
 
     /* === [SECTION: CURATED BACOLOD SOCMED & FOOD GUIDE DATA] === */
-    // Easy to edit, add, or remove suggested places below!
     const BACOLOD_SPOTS = [
       {
         title: "Manokan Country (Aida's / Nena's Rose)",
         category: "Chicken Inasal",
         location: "Manokan Country, Bacolod City",
-        note: "Classic Bacolod Chicken Inasal! Pair with garlic rice, chicken oil & sinamak vinegar."
+        note: "Classic Bacolod Chicken Inasal. Pair with garlic rice, chicken oil & sinamak vinegar."
       },
       {
         title: "Chicken House",
         category: "Chicken Inasal",
         location: "Lacson St., Bacolod City",
-        note: "Local favorite for juicy pecho/paa inasal and crispy isol (chicken tail)."
+        note: "Local favorite for juicy pecho/paa inasal and crispy isol."
       },
       {
         title: "Lion's Park Grill Haus",
@@ -502,7 +586,7 @@
         title: "Sharyn's Cansi House",
         category: "Cansi & Local",
         location: "Narvaez St., Capitol Shopping, Bacolod",
-        note: "Iconic sour beef marrow soup (Cansi) cooked with batwan fruit—comfort food must-try!"
+        note: "Iconic sour beef marrow soup (Cansi) cooked with batwan fruit."
       },
       {
         title: "Eron's Cansi House",
@@ -526,43 +610,43 @@
         title: "21 Restaurant",
         category: "Cansi & Local",
         location: "21st Lacson St., Bacolod City",
-        note: "Famous for their creamy Batchoy and elevated Negrense dishes—great for family dinner."
+        note: "Famous for creamy Batchoy and Negrense dishes—great for family dinner."
       },
       {
         title: "Calea Pastries & Coffee",
         category: "Cafés & Sweets",
         location: "15th Lacson St., Bacolod City",
-        note: "Viral dessert icon! Must-orders: Chocolate Mud Pie, Pecan Pie & Imported Chocolate Cake."
+        note: "Famous dessert stop—must-orders: Chocolate Mud Pie, Pecan Pie & Imported Chocolate Cake."
       },
       {
         title: "Café Bob's",
         category: "Cafés & Sweets",
         location: "21st Lacson St., Bacolod City",
-        note: "Bacolod institution for gelato, coffee, pastries & their famous Sate Babe."
+        note: "Bacolod institution for gelato, coffee, pastries & Sate Babe."
       },
       {
         title: "El Ideal Bakery",
         category: "Cafés & Sweets",
         location: "Rizal St., Silay City",
-        note: "Century-old bakery near the airport—grab Guapple Pie & fresh Piaya pasalubong!"
+        note: "Century-old bakery near the airport—grab Guapple Pie & fresh Piaya pasalubong."
       },
       {
         title: "Coffee Culture Roastery",
         category: "Cafés & Sweets",
         location: "Bacolod City",
-        note: "Top specialty coffee & brunch spot in Bacolod for coffee lovers in the group."
+        note: "Specialty coffee & brunch spot in Bacolod."
       },
       {
         title: "The Ruins",
         category: "Heritage & Spots",
         location: "The Ruins, Talisay City",
-        note: "The 'Taj Mahal of Negros'. Best to arrive around 4:30 PM for golden hour & evening lights!"
+        note: "Best to arrive around 4:30 PM for golden hour & evening lights."
       },
       {
         title: "Capitol Park & Lagoon + Negros Museum",
         category: "Heritage & Spots",
         location: "Capitol Park and Lagoon, Bacolod City",
-        note: "Relaxing family stroll, golden carabao statues, and rich Negros history."
+        note: "Relaxing family stroll and rich Negros history."
       },
       {
         title: "Silay Heritage Walk (Balay Negrense)",
@@ -574,13 +658,13 @@
         title: "Campuestohan Highland Resort",
         category: "Day Trips",
         location: "Campuestohan Highland Resort, Talisay",
-        note: "Cool mountain breeze, giant statues, wave pool & fun rides for kids and families."
+        note: "Cool mountain breeze, giant statues, wave pool & fun rides for kids."
       },
       {
         title: "Mambukal Mountain Resort",
         category: "Day Trips",
         location: "Mambukal Resort, Murcia",
-        note: "Hot sulfur springs, waterfalls trail, boating lagoon & fruit bats—45 mins from city."
+        note: "Hot sulfur springs, waterfalls trail & boating lagoon—45 mins from city."
       },
       {
         title: "Don Salvador Benedicto (DSB)",
@@ -592,7 +676,7 @@
         title: "Lakawon Island Resort",
         category: "Day Trips",
         location: "Lakawon Island, Cadiz City",
-        note: "White sand island day trip (~1.5 hrs north) featuring the famous Tawhai Floating Bar."
+        note: "White sand island day trip (~1.5 hrs north) featuring the Tawhai Floating Bar."
       }
     ];
 
@@ -648,7 +732,6 @@
     async function initApp() {
       loadSavedTheme();
 
-      // Instant load from cache while fetching latest from Google Sheets
       const cached = localStorage.getItem("bacolod_trip_cache");
       if (cached) {
         try {
@@ -661,7 +744,7 @@
 
     async function fetchAllData(showFeedback) {
       const btn = document.getElementById("syncBtn");
-      if (showFeedback && btn) btn.innerText = "⏳";
+      if (showFeedback && btn) btn.innerText = "Syncing...";
 
       try {
         const res = await fetch(`${SCRIPT_URL}?action=get_all`);
@@ -679,7 +762,7 @@
       } catch (err) {
         console.log("Using offline cached data:", err);
       } finally {
-        if (btn) btn.innerText = "↻ Sync";
+        if (btn) btn.innerText = "Sync";
       }
     }
 
@@ -716,7 +799,7 @@
     function renderTripInfo() {
       const info = appData.tripInfo || {};
       const title = info.TRIP_TITLE || "Bacolod Family Trip";
-      document.getElementById("headerTripTitle").innerText = "🌴 " + title;
+      document.getElementById("headerTripTitle").innerText = title;
       document.title = title;
 
       document.getElementById("stayNameView").innerText = info.STAY_NAME || "Tap Edit to add Hotel / Airbnb";
@@ -736,15 +819,15 @@
         const diff = targetTime - now;
 
         if (isNaN(targetTime)) {
-          document.getElementById("countdownSubtext").innerText = "Tap Edit to set your departure date!";
+          document.getElementById("countdownSubtext").innerText = "Tap Edit to set your departure date.";
           return;
         }
         if (diff <= 0) {
           document.getElementById("cdDays").innerText = "0";
-          document.getElementById("cdHours").innerText = "0";
-          document.getElementById("cdMins").innerText = "0";
-          document.getElementById("cdSecs").innerText = "0";
-          document.getElementById("countdownSubtext").innerText = "🎉 It's Bacolod Trip Time! Enjoy & stay safe!";
+          document.getElementById("cdHours").innerText = "00";
+          document.getElementById("cdMins").innerText = "00";
+          document.getElementById("cdSecs").innerText = "00";
+          document.getElementById("countdownSubtext").innerText = "Trip day has arrived. Have a safe trip!";
           return;
         }
 
@@ -822,24 +905,22 @@
       const listEl = document.getElementById("itineraryList");
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center; padding:18px; color:var(--muted);">No activities scheduled yet. Tap <b>+ Add Plan</b> or add from Explore!</div>`;
+        listEl.innerHTML = `<div style="text-align:center; padding:18px; color:var(--muted);">No activities scheduled yet. Tap <b>+ Add Plan</b> or add from Explore.</div>`;
         return;
       }
 
       listEl.innerHTML = filtered.map(item => `
         <div class="list-item">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <div>
-              <span class="badge">Day ${item.day}${item.time ? " • " + escapeHtml(item.time) : ""}</span>
-              <div style="font-weight:800; font-size:calc(15px * var(--font-scale)); margin-top:4px;">${escapeHtml(item.title)}</div>
-              ${item.location ? `<div style="font-size:12px; color:var(--muted);">📍 ${escapeHtml(item.location)}</div>` : ""}
-              ${item.notes ? `<div style="font-size:13px; margin-top:4px;">${escapeHtml(item.notes)}</div>` : ""}
-            </div>
+          <div>
+            <span class="badge">Day ${item.day}${item.time ? " · " + escapeHtml(item.time) : ""}</span>
+            <div class="item-title">${escapeHtml(item.title)}</div>
+            ${item.location ? `<div class="item-meta">${escapeHtml(item.location)}</div>` : ""}
+            ${item.notes ? `<div class="item-note">${escapeHtml(item.notes)}</div>` : ""}
           </div>
           <div class="action-row">
-            ${item.location ? `<a href="${mapsSearchUrl(item.location)}" target="_blank" class="btn-link btn-soft btn-sm">🗺️ Maps</a>` : ""}
-            <button onclick="openItineraryModal('${escapeHtml(item.itemId)}')" class="btn-soft btn-sm">✏️ Edit</button>
-            <button onclick="deleteItineraryItem('${escapeHtml(item.itemId)}')" class="btn-danger btn-sm">🗑️</button>
+            ${item.location ? `<a href="${mapsSearchUrl(item.location)}" target="_blank" class="btn-link btn-soft btn-sm">Maps</a>` : ""}
+            <button onclick="openItineraryModal('${escapeHtml(item.itemId)}')" class="btn-outline btn-sm">Edit</button>
+            <button onclick="deleteItineraryItem('${escapeHtml(item.itemId)}')" class="btn-danger btn-sm">Remove</button>
           </div>
         </div>
       `).join("");
@@ -855,7 +936,7 @@
       if (editId) {
         const item = appData.itinerary.find(i => i.itemId === editId);
         if (item) {
-          document.getElementById("itinModalTitle").innerText = "✏️ Edit Activity";
+          document.getElementById("itinModalTitle").innerText = "Edit Activity";
           document.getElementById("itinDay").value = item.day;
           document.getElementById("itinTime").value = item.time;
           document.getElementById("itinTitle").value = item.title;
@@ -863,7 +944,7 @@
           document.getElementById("itinNotes").value = item.notes;
         }
       } else {
-        document.getElementById("itinModalTitle").innerText = "📅 Add Activity";
+        document.getElementById("itinModalTitle").innerText = "Add Activity";
         document.getElementById("itinDay").value = selectedDayFilter === "ALL" ? 1 : selectedDayFilter;
         document.getElementById("itinTime").value = "";
         document.getElementById("itinTitle").value = prefillTitle || "";
@@ -899,7 +980,6 @@
       const members = appData.members || [];
       document.getElementById("memberCountBadge").innerText = members.length;
 
-      // Populate identity dropdown
       const savedId = localStorage.getItem("bacolod_my_member_id") || "";
       const select = document.getElementById("myIdentitySelect");
       select.innerHTML = `<option value="">-- Select your name --</option>` +
@@ -907,7 +987,7 @@
 
       const listEl = document.getElementById("membersList");
       if (members.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center; padding:18px; color:var(--muted);">No members added yet. Tap <b>+ Add Member</b>!</div>`;
+        listEl.innerHTML = `<div style="text-align:center; padding:18px; color:var(--muted);">No members added yet. Tap <b>+ Add Member</b>.</div>`;
         return;
       }
 
@@ -918,23 +998,24 @@
         <div class="list-item">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <div>
-              <div style="font-weight:800; font-size:calc(16px * var(--font-scale));">👤 ${escapeHtml(m.name)}</div>
-              ${m.role ? `<div style="font-size:12px; color:var(--muted);">${escapeHtml(m.role)}</div>` : ""}
-              ${m.phone ? `<div style="font-size:13px; margin-top:2px;">📱 ${escapeHtml(m.phone)}</div>` : ""}
-              <div style="font-size:11px; margin-top:3px; color:${hasGps ? "var(--primary)" : "var(--muted)"}; font-weight:700;">
-                ${hasGps ? "🟢 GPS: " + escapeHtml(formatRelativeTime(m.gpsUpdatedAt)) : "⚪ GPS not shared yet"}
+              <div class="item-title" style="margin-top:0;">${escapeHtml(m.name)}</div>
+              ${m.role ? `<div class="item-meta">${escapeHtml(m.role)}</div>` : ""}
+              ${m.phone ? `<div class="item-meta" style="color:var(--text);">${escapeHtml(m.phone)}</div>` : ""}
+              <div class="gps-status" style="color:${hasGps ? "var(--primary)" : "var(--muted)"};">
+                <span class="status-dot" style="background:${hasGps ? "#16a34a" : "#a8a29e"};"></span>
+                ${hasGps ? "GPS: " + escapeHtml(formatRelativeTime(m.gpsUpdatedAt)) : "GPS not shared yet"}
               </div>
             </div>
             <div style="display:flex; gap:4px;">
-              <button onclick="openMemberModal('${escapeHtml(m.memberId)}')" class="btn-soft btn-sm">✏️</button>
+              <button onclick="openMemberModal('${escapeHtml(m.memberId)}')" class="btn-outline btn-sm">Edit</button>
               <button onclick="deleteMember('${escapeHtml(m.memberId)}')" class="btn-danger btn-sm">✕</button>
             </div>
           </div>
 
           <div class="action-row">
-            ${hasGps ? `<a href="${mapsNavCoordsUrl(m.lat, m.lng)}" target="_blank" class="btn-link btn-sm">🧭 Navigate to ${escapeHtml(m.name.split(" ")[0])}</a>` : ""}
-            ${cleanPhone ? `<a href="tel:${cleanPhone}" class="btn-link btn-soft btn-sm">📞 Call</a>` : ""}
-            ${cleanPhone ? `<a href="sms:${cleanPhone}" class="btn-link btn-soft btn-sm">💬 Text</a>` : ""}
+            ${hasGps ? `<a href="${mapsNavCoordsUrl(m.lat, m.lng)}" target="_blank" class="btn-link btn-sm" style="font-weight:600;">Navigate to ${escapeHtml(m.name.split(" ")[0])}</a>` : ""}
+            ${cleanPhone ? `<a href="tel:${cleanPhone}" class="btn-link btn-soft btn-sm">Call</a>` : ""}
+            ${cleanPhone ? `<a href="sms:${cleanPhone}" class="btn-link btn-soft btn-sm">Text</a>` : ""}
           </div>
         </div>
       `;
@@ -959,7 +1040,7 @@
 
       const btn = document.getElementById("shareGpsBtn");
       const msg = document.getElementById("gpsStatusMsg");
-      btn.innerText = "📡 Getting GPS...";
+      btn.innerText = "Locating...";
       btn.disabled = true;
 
       navigator.geolocation.getCurrentPosition(
@@ -969,13 +1050,13 @@
           localStorage.setItem("bacolod_last_my_coords", `${lat},${lng}`);
           await postToServer({ action: "update_gps", memberId: myId, lat, lng });
           await fetchAllData(false);
-          msg.innerText = `✅ Updated your location at ${new Date().toLocaleTimeString()}!`;
-          btn.innerText = "📡 Update My Live GPS";
+          msg.innerText = `Updated your location at ${new Date().toLocaleTimeString()}.`;
+          btn.innerText = "Share My Live GPS";
           btn.disabled = false;
         },
-        (err) => {
+        () => {
           alert("Could not get GPS location. Please allow Location permission on your phone.");
-          btn.innerText = "📡 Update My Live GPS";
+          btn.innerText = "Share My Live GPS";
           btn.disabled = false;
         },
         { enableHighAccuracy: true, timeout: 12000 }
@@ -998,13 +1079,13 @@
       if (editId) {
         const m = appData.members.find(x => x.memberId === editId);
         if (m) {
-          document.getElementById("memberModalTitle").innerText = "✏️ Edit Member";
+          document.getElementById("memberModalTitle").innerText = "Edit Member";
           document.getElementById("memName").value = m.name;
           document.getElementById("memPhone").value = m.phone;
           document.getElementById("memRole").value = m.role;
         }
       } else {
-        document.getElementById("memberModalTitle").innerText = "👤 Add Family Member";
+        document.getElementById("memberModalTitle").innerText = "Add Family Member";
         document.getElementById("memName").value = "";
         document.getElementById("memPhone").value = "";
         document.getElementById("memRole").value = "";
@@ -1050,16 +1131,16 @@
         <div class="list-item">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <div>
-              <span class="badge">${escapeHtml(s.category)}${s.isCustom ? " • Family Find" : ""}</span>
-              <div style="font-weight:800; font-size:calc(15px * var(--font-scale)); margin-top:4px;">${escapeHtml(s.title)}</div>
-              ${s.location ? `<div style="font-size:12px; color:var(--muted);">📍 ${escapeHtml(s.location)}</div>` : ""}
-              ${s.note ? `<div style="font-size:13px; margin-top:4px;">${escapeHtml(s.note)}</div>` : ""}
+              <span class="badge">${escapeHtml(s.category)}${s.isCustom ? " · Family Find" : ""}</span>
+              <div class="item-title">${escapeHtml(s.title)}</div>
+              ${s.location ? `<div class="item-meta">${escapeHtml(s.location)}</div>` : ""}
+              ${s.note ? `<div class="item-note">${escapeHtml(s.note)}</div>` : ""}
             </div>
             ${s.isCustom ? `<button onclick="deleteIdea('${escapeHtml(s.ideaId)}')" class="btn-danger btn-sm">✕</button>` : ""}
           </div>
           <div class="action-row">
-            <a href="${mapsSearchUrl(s.location || s.title + ' Bacolod')}" target="_blank" class="btn-link btn-soft btn-sm">🗺️ Maps</a>
-            <button onclick="addSpotToItinerary('${encodeURIComponent(s.title)}','${encodeURIComponent(s.location || s.title)}','${encodeURIComponent(s.note || "")}')" class="btn-sm">+ Add to Itinerary</button>
+            <a href="${mapsSearchUrl(s.location || s.title + ' Bacolod')}" target="_blank" class="btn-link btn-outline btn-sm">Maps</a>
+            <button onclick="addSpotToItinerary('${encodeURIComponent(s.title)}','${encodeURIComponent(s.location || s.title)}','${encodeURIComponent(s.note || "")}')" class="btn-soft btn-sm">+ Itinerary</button>
           </div>
         </div>
       `).join("");
@@ -1109,13 +1190,13 @@
 
     /* === [SECTION: COLOR CUSTOMIZER & ACCESSIBILITY] === */
     function hexToSoftBg(hex) {
-      return hex + "18";
+      return hex + "14";
     }
 
     function applyThemePreset(primary, bg, isDark) {
       document.documentElement.style.setProperty("--primary", primary);
       document.documentElement.style.setProperty("--bg", bg);
-      document.documentElement.style.setProperty("--primary-soft", isDark ? "#1e293b" : hexToSoftBg(primary));
+      document.documentElement.style.setProperty("--primary-soft", isDark ? "#232b2d" : hexToSoftBg(primary));
       document.body.classList.toggle("dark-mode", !!isDark);
       document.getElementById("customColorPicker").value = primary;
 
@@ -1124,7 +1205,7 @@
 
     function setCustomAccent(hex) {
       const isDark = document.body.classList.contains("dark-mode");
-      const bg = isDark ? "#111827" : "#f8fafc";
+      const bg = isDark ? "#141619" : "#f5f4f0";
       applyThemePreset(hex, bg, isDark);
     }
 
