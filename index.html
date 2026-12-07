@@ -254,6 +254,16 @@
     }
     .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
     .action-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .drag-handle {
+      touch-action: none; user-select: none; cursor: grab;
+      padding: 4px 8px; border-radius: 6px; color: var(--muted);
+      font-size: 16px; line-height: 1; font-weight: 700;
+      border: 1.5px solid var(--border); background: var(--bg);
+    }
+    .drag-handle:active { cursor: grabbing; }
+    .list-item.dragging {
+      opacity: 0.6; background: var(--primary-soft); border-radius: 10px; padding-left: 8px; padding-right: 8px;
+    }
 
     /* Bottom Navigation */
     .bottom-nav {
@@ -376,7 +386,10 @@
       <div class="card">
         <div class="card-header">
           <h3>Our Trip Plan</h3>
-          <button onclick="openItineraryModal()" class="btn-sm">+ Add Plan</button>
+          <div style="display:flex; gap:6px;">
+            <button onclick="autoSortItinerary()" class="btn-outline btn-sm">Sort Time</button>
+            <button onclick="openItineraryModal()" class="btn-sm">+ Add Plan</button>
+          </div>
         </div>
         <div id="dayFilterPills" class="pill-row"></div>
         <div id="itineraryList"></div>
@@ -517,7 +530,7 @@
         </div>
         <div class="form-group">
           <label>Time (Optional)</label>
-          <input type="text" id="itinTime" placeholder="e.g., 10:00 AM">
+          <select id="itinTime"></select>
         </div>
       </div>
       <div class="form-group">
@@ -1053,8 +1066,69 @@
     }
 
     /* === [SECTION: ITINERARY LOGIC] === */
+    let customItinOrder = JSON.parse(localStorage.getItem("bacolod_itin_order") || "[]");
+
+    function normalizeTimeLabel(t) {
+      const s = String(t || "").trim();
+      const m = s.match(/^(\d{1,2}:\d{2})\s*(AM|PM)$/i);
+      return m ? `${m[1]} ${m[2].toUpperCase()}` : s;
+    }
+
+    function parseTimeMinutes(t) {
+      const s = normalizeTimeLabel(t).toLowerCase();
+      if (!s) return 9999;
+      if (s === "morning") return 480;
+      if (s === "afternoon") return 780;
+      if (s === "evening" || s === "night") return 1080;
+      const m = s.match(/^(\d{1,2}):(\d{2})\s*(am|pm)?$/i);
+      if (!m) return 9998;
+      let hrs = parseInt(m[1], 10);
+      const mins = parseInt(m[2], 10);
+      const mer = (m[3] || "").toLowerCase();
+      if (mer === "pm" && hrs < 12) hrs += 12;
+      if (mer === "am" && hrs === 12) hrs = 0;
+      return hrs * 60 + mins;
+    }
+
+    function populateTimeSelect(selectedVal) {
+      const sel = document.getElementById("itinTime");
+      const slots = [
+        "", "Morning", "Afternoon", "Evening",
+        "6:00 AM", "6:30 AM", "7:00 AM", "7:30 AM", "8:00 AM", "8:30 AM",
+        "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM",
+        "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM",
+        "3:00 PM", "3:30 PM", "4:00 PM", "4:30 PM", "5:00 PM", "5:30 PM",
+        "6:00 PM", "6:30 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM",
+        "9:00 PM", "9:30 PM", "10:00 PM", "10:30 PM", "11:00 PM", "11:30 PM"
+      ];
+      const norm = normalizeTimeLabel(selectedVal);
+      if (norm && !slots.includes(norm)) slots.splice(1, 0, norm);
+
+      sel.innerHTML = slots.map(v =>
+        `<option value="${escapeHtml(v)}">${v ? escapeHtml(v) : "-- No fixed time --"}</option>`
+      ).join("");
+      sel.value = norm || "";
+    }
+
+    function getSortedItinerary() {
+      return [...appData.itinerary].sort((a, b) => {
+        if (a.day !== b.day) return a.day - b.day;
+        const idxA = customItinOrder.indexOf(a.itemId);
+        const idxB = customItinOrder.indexOf(b.itemId);
+        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+        return parseTimeMinutes(a.time) - parseTimeMinutes(b.time);
+      });
+    }
+
+    function autoSortItinerary() {
+      customItinOrder = [];
+      localStorage.removeItem("bacolod_itin_order");
+      renderItinerary();
+      showToast("Sorted by Day & Time!");
+    }
+
     function renderItinerary() {
-      const items = [...appData.itinerary].sort((a, b) => a.day - b.day);
+      const items = getSortedItinerary();
       const days = [...new Set(items.map(i => i.day))].sort((a, b) => a - b);
 
       const pillsEl = document.getElementById("dayFilterPills");
@@ -1073,12 +1147,15 @@
       }
 
       listEl.innerHTML = filtered.map(item => `
-        <div class="list-item">
-          <div>
-            <span class="badge">Day ${item.day}${item.time ? " · " + escapeHtml(item.time) : ""}</span>
-            <div class="item-title">${escapeHtml(item.title)}</div>
-            ${item.location ? `<div class="item-meta">${escapeHtml(item.location)}</div>` : ""}
-            ${item.notes ? `<div class="item-note">${escapeHtml(item.notes)}</div>` : ""}
+        <div class="list-item" data-id="${escapeHtml(item.itemId)}" data-day="${item.day}">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <span class="badge">Day ${item.day}${item.time ? " · " + escapeHtml(item.time) : ""}</span>
+              <div class="item-title">${escapeHtml(item.title)}</div>
+              ${item.location ? `<div class="item-meta">${escapeHtml(item.location)}</div>` : ""}
+              ${item.notes ? `<div class="item-note">${escapeHtml(item.notes)}</div>` : ""}
+            </div>
+            <span class="drag-handle" title="Drag to reorder" onpointerdown="startItinDrag(event, '${escapeHtml(item.itemId)}')">⋮⋮</span>
           </div>
           <div class="action-row">
             ${item.location ? `<a href="${mapsSearchUrl(item.location)}" target="_blank" class="btn-link btn-soft btn-sm">Maps</a>` : ""}
@@ -1087,6 +1164,43 @@
           </div>
         </div>
       `).join("");
+    }
+
+    function startItinDrag(e, itemId) {
+      e.preventDefault();
+      const listEl = document.getElementById("itineraryList");
+      const draggedEl = listEl.querySelector(`.list-item[data-id="${CSS.escape(itemId)}"]`);
+      if (!draggedEl) return;
+      const draggedDay = draggedEl.dataset.day;
+      draggedEl.classList.add("dragging");
+
+      function onMove(ev) {
+        const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+        const target = hit ? hit.closest(".list-item[data-id]") : null;
+        if (target && target !== draggedEl && target.dataset.day === draggedDay) {
+          const rect = target.getBoundingClientRect();
+          const insertAfter = (ev.clientY - rect.top) > (rect.height / 2);
+          listEl.insertBefore(draggedEl, insertAfter ? target.nextSibling : target);
+        }
+      }
+
+      function onEnd() {
+        document.removeEventListener("pointermove", onMove);
+        document.removeEventListener("pointerup", onEnd);
+        document.removeEventListener("pointercancel", onEnd);
+        draggedEl.classList.remove("dragging");
+
+        // Save updated order
+        const visibleIds = [...listEl.querySelectorAll(".list-item[data-id]")].map(el => el.dataset.id);
+        const allIds = getSortedItinerary().map(i => i.itemId);
+        customItinOrder = [...new Set([...visibleIds, ...allIds])];
+        localStorage.setItem("bacolod_itin_order", JSON.stringify(customItinOrder));
+        showToast("Order updated!");
+      }
+
+      document.addEventListener("pointermove", onMove);
+      document.addEventListener("pointerup", onEnd);
+      document.addEventListener("pointercancel", onEnd);
     }
 
     function setDayFilter(dayVal) {
@@ -1101,7 +1215,7 @@
         if (item) {
           document.getElementById("itinModalTitle").innerText = "Edit Activity";
           document.getElementById("itinDay").value = item.day;
-          document.getElementById("itinTime").value = item.time;
+          populateTimeSelect(item.time);
           document.getElementById("itinTitle").value = item.title;
           document.getElementById("itinLocation").value = item.location;
           document.getElementById("itinNotes").value = item.notes;
@@ -1109,7 +1223,7 @@
       } else {
         document.getElementById("itinModalTitle").innerText = "Add Activity";
         document.getElementById("itinDay").value = selectedDayFilter === "ALL" ? 1 : selectedDayFilter;
-        document.getElementById("itinTime").value = "";
+        populateTimeSelect("");
         document.getElementById("itinTitle").value = prefillTitle || "";
         document.getElementById("itinLocation").value = prefillLoc || "";
         document.getElementById("itinNotes").value = prefillNote || "";
